@@ -6,6 +6,10 @@ Estudio musical con IA: escribe una idea, genera canciones completas y ábrelas 
 
 ![Captura de neuralsound.app](docs/screenshot.webp)
 
-## Sobre este repositorio
+## Publicación en Vercel
 
-Sitio web público de NeuralSound. Son archivos estáticos (HTML, CSS y JavaScript) y se publica en Vercel desde la rama `main`.
+El sitio son archivos estáticos (HTML, CSS y JavaScript). El repositorio está conectado al proyecto `neuralsound` de Vercel.
+
+- Cada push a la rama `main` lanza un despliegue de producción automático.
+- Vercel publica el sitio en [neuralsound.app](https://neuralsound.app) y en `www.neuralsound.app`.
+- No hace falta cambiar el DNS: los dominios ya apuntan a Vercel.
