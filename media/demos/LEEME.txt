@@ -1,0 +1,33 @@
+Demos de audio real de NeuralSound (másters de Higgsfield)
+
+Cuando tengas los másters, guarda dos archivos en esta carpeta con estos nombres:
+
+  idea.mp3  →  tarareo / idea. Suena en «Escuchar la idea» (#diferencia).
+  song.mp3  →  canción completa. Suena en «Escuchar la canción» (#diferencia).
+
+Lista del hero (carpeta songs/)
+
+El reproductor del hero («Escucha NeuralSound») usa la lista de songs/:
+
+  songs/01-…mp3 … 06-…mp3  →  6 canciones reales (3 en inglés, 3 en español), 30 s cada una.
+  songs/cover-1.webp … cover-6.webp  →  portada de cada canción.
+
+La lista se define en /config.js (window.NEURSLSOUND_TRACKS). Si falta o está vacía,
+el botón del hero vuelve al modo antiguo (song.mp3 o síntesis).
+Los archivos salen de scripts/make_hero_tracks.py a partir de canciones generadas
+en el estudio; para cambiar la lista, edita allí la lista TRACKS y vuelve a ejecutarlo.
+
+Formatos: mp3 es lo previsto. También valen wav, ogg o m4a: cambia la ruta en
+/config.js (window.NEURSLSOUND_DEMOS) o usa esos nombres con la extensión que toque.
+Si prefieres forzar la síntesis en un hueco, pon null o "" en /config.js.
+
+Cómo funciona:
+- Al cargar la página, la web comprueba con un HEAD si cada archivo existe y es audio.
+- Si existe y suena, el botón usa el audio real (etiqueta «audio real · <duración>»).
+- Si falta, falla o el navegador no lo puede reproducir, el botón usa la síntesis
+  en directo con Web Audio API. La web nunca se queda sin sonido por un máster que falte.
+- El audio real pasa por el mismo bus que el resto: el volumen de la cabecera lo
+  controla, y el orbe y el lienzo cimático reaccionan con el analizador real.
+
+Los archivos de esta carpeta están en .gitignore del proyecto web solo si pesan
+demasiado; si el mp3 supera ~1 MB, conviene bajarlo a 128–160 kbps mono/estéreo.

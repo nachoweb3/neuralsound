@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NeuralSound — Estudio musical con IA</title>
+  <meta name="description" content="De una idea a una canción terminada. NeuralSound compone con IA, abre la canción en un DAW completo y exporta en WAV, FLAC o MP3.">
+  <meta property="og:title" content="NeuralSound — Estudio musical con IA">
+  <meta property="og:description" content="Canciones completas con IA, un DAW multipista y una caja de ritmos con ojos que parpadean al sonar.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://neuralsound.app/">
+  <meta property="og:site_name" content="NeuralSound">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://neuralsound.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NeuralSound — Estudio musical con IA">
+  <meta property="og:video" content="https://neuralsound.app/video/neuralsound-film.mp4">
+  <meta property="og:video:url" content="https://neuralsound.app/video/neuralsound-film.mp4">
+  <meta property="og:video:secure_url" content="https://neuralsound.app/video/neuralsound-film.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1280">
+  <meta property="og:video:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NeuralSound — Estudio musical con IA">
+  <meta name="twitter:description" content="Canciones completas con IA, un DAW multipista y una caja de ritmos con ojos que parpadean al sonar.">
+  <meta name="twitter:image" content="https://neuralsound.app/og-image.png">
+  <meta name="theme-color" content="#06060b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/experience.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-head" id="top">
+    <div class="wrap head-in">
+      <a class="brand" href="#top" aria-label="NeuralSound, inicio">
+        <svg class="brand-mark brand-wave" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="wave-grad" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#5bc0ff"/>
+              <stop offset=".5" stop-color="#a78bff"/>
+              <stop offset="1" stop-color="#7a3fff"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#wave-grad)">
+            <rect x="2" y="16" width="3" height="8" rx="1.5"/>
+            <rect x="7.5" y="11" width="3" height="18" rx="1.5"/>
+            <rect x="13" y="5" width="3" height="30" rx="1.5"/>
+            <rect x="18.5" y="1" width="3" height="38" rx="1.5"/>
+            <rect x="24" y="7" width="3" height="26" rx="1.5"/>
+            <rect x="29.5" y="12" width="3" height="16" rx="1.5"/>
+            <rect x="35" y="16" width="3" height="8" rx="1.5"/>
+          </g>
+        </svg>
+        <span>NeuralSound</span>
+      </a>
+      <nav class="head-nav" aria-label="Principal">
+        <a href="#video">Vídeo</a>
+        <a href="#estudio">El estudio</a>
+        <a href="#playground">Playground</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <div class="head-tools">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Activar sonido de interfaz">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="sound-label">Sound OFF</span>
+        </button>
+        <label class="volume" for="sound-volume" title="Volumen general">
+          <span class="sr-only">Volumen general</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <input id="sound-volume" type="range" min="0" max="100" value="55" aria-label="Volumen general">
+        </label>
+      </div>
+      <div class="head-actions">
+        <a class="btn btn-small btn-ghost" href="/entrar/">Iniciar sesión</a>
+        <a class="btn btn-small btn-primary" href="/entrar/">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero cinematográfico -->
+    <section class="hero" id="inicio">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-fallback"></div>
+        <canvas id="orb"></canvas>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>NeuralSound · AI Music Creation Studio</p>
+          <h1>
+            <span class="h1-line">Tu imaginación.</span>
+            <span class="h1-line">Sin límites</span>
+            <span class="h1-line h1-grad">sonoros.</span>
+          </h1>
+          <p class="lede">Todo empieza con un sonido. NeuralSound escribe, compone y mezcla por ti; después abre el estudio, cambia lo que quieras y exporta la canción terminada.</p>
+
+          <form class="prompt-box" id="prompt-box" action="/entrar/" novalidate>
+            <div class="prompt-row">
+              <span class="prompt-glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 4v16M15 9v6M19 7v10M21 12h1"/></svg>
+              </span>
+              <label class="sr-only" for="hero-prompt">Describe la canción que imaginas</label>
+              <input id="hero-prompt" name="prompt" type="text" maxlength="180" autocomplete="off" placeholder="Describe la canción que imaginas…">
+              <button class="btn btn-primary prompt-go" type="submit">Crear música</button>
+            </div>
+            <div class="prompt-chips" role="group" aria-label="Ajustes rápidos de la canción">
+              <button type="button" class="pchip" data-chip="genre" aria-pressed="false">Género</button>
+              <button type="button" class="pchip" data-chip="voice" aria-pressed="false">Voz</button>
+              <button type="button" class="pchip" data-chip="bpm" aria-pressed="false">BPM</button>
+              <button type="button" class="pchip" data-chip="model" aria-pressed="false">Modelo IA</button>
+            </div>
+          </form>
+          <p class="hero-note">Gratis cada día: 100 créditos para 10 canciones V1 Flash. Sin tarjeta.</p>
+
+          <dl class="hero-facts">
+            <div><dt>DAW incluido</dt><dd>Mezcla, piano roll y exportación sin créditos</dd></div>
+            <div><dt>Premium desde 4,99 €/mes</dt><dd>Licencia comercial, modelos superiores y más créditos</dd></div>
+            <div><dt>Tu canción es tuya</dt><dd>Exporta en WAV, FLAC o MP3 cuando quieras</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <ul class="hero-verbs">
+            <li>Compose</li><li>Produce</li><li>Edit</li><li>Remix</li><li>Master</li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap hero-listen">
+        <div class="listen-player" id="listen-player" role="group" aria-label="Escucha canciones creadas con NeuralSound">
+          <div class="listen-row">
+            <button class="listen-btn" id="hero-listen" type="button" aria-pressed="false">
+              <span class="listen-play" aria-hidden="true">▶</span>
+              <span>Escucha NeuralSound</span> <small id="hero-listen-note">6 canciones reales · 30 s</small>
+            </button>
+            <div class="track-controls" role="group" aria-label="Controles de reproducción">
+              <button class="track-btn" id="track-prev" type="button" aria-label="Canción anterior" title="Anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6l-10 6 10 6z" fill="currentColor"/></svg>
+              </button>
+              <button class="track-btn track-play" id="track-toggle" type="button" aria-pressed="false" aria-label="Reproducir" title="Reproducir">
+                <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+              </button>
+              <button class="track-btn" id="track-next" type="button" aria-label="Siguiente canción" title="Siguiente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6l10 6-10 6z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="track-now" aria-live="polite">
+              <img class="track-art" id="track-art" alt="" width="46" height="46" hidden>
+              <span class="track-text">
+                <span class="track-title" id="track-title">Escucha NeuralSound</span>
+                <span class="track-sub" id="track-sub">Canciones reales hechas con el estudio</span>
+              </span>
+            </div>
+            <div class="listen-wave" aria-hidden="true"></div>
+          </div>
+          <div class="track-progress" id="track-progress" hidden>
+            <span class="track-bar" aria-hidden="true"><i id="track-bar-fill"></i></span>
+            <span class="track-time" id="track-time">0:00 / 0:30</span>
+          </div>
+        </div>
+        <div class="track-list" id="track-list" role="group" aria-label="Canciones de la demo"></div>
+        <a class="listen-link" href="#video">Ver el vídeo completo →</a>
+      </div>
+    </section>
+
+    <!-- Vídeo -->
+    <section class="section section-alt" id="video">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Vídeo · 60 segundos · En inglés</p>
+          <h2>Así suena NeuralSound.</h2>
+          <p class="section-lede">Del primer prompt al máster: compositor, biblioteca, DAW, mezclador, los 128 cristales de Ritmos, 808, portadas y tu cuenta, en un minuto.</p>
+        </div>
+        <figure class="film">
+          <video class="film-player" controls playsinline preload="metadata" poster="/video/neuralsound-film-poster.jpg" width="1280" height="720" aria-label="Vídeo de presentación de NeuralSound, 60 segundos">
+            <source src="/video/neuralsound-film.mp4" type="video/mp4">
+            Tu navegador no puede reproducir el vídeo. <a href="/video/neuralsound-film.mp4">Descarga el vídeo</a>.
+          </video>
+          <figcaption>60 segundos · Música techno y dubstep a 112 BPM · Voz en inglés · Interfaz real de NeuralSound.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- La idea → La canción -->
+    <section class="section duelo" id="diferencia">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">La idea se vuelve canción</p>
+          <h2>Escucha la diferencia.</h2>
+          <p class="section-lede">La misma melodía de ocho notas: primero un tarareo, después una canción con bombo, bajo, acordes y melodía. Es el viaje que hace NeuralSound con tu idea.</p>
+        </div>
+        <div class="ab-cards">
+          <article class="ab-card">
+            <p class="panel-kicker">Paso 1 · La idea</p>
+            <h3>Un tarareo</h3>
+            <p>Una voz que busca la melodía. Sin arreglos, sin prisa.</p>
+            <button class="btn btn-ghost ab-play" type="button" data-play="idea" aria-pressed="false">▶ Escuchar la idea</button>
+          </article>
+          <article class="ab-card ab-card-hero">
+            <p class="panel-kicker">Paso 2 · La canción</p>
+            <h3>Misma melodía, 112 BPM</h3>
+            <p>Bombo, bajo, acordes y melodía: la idea convertida en pista. En el estudio, la canción completa la genera la IA de NeuralSound.</p>
+            <button class="btn btn-primary ab-play" type="button" data-play="song" aria-pressed="false">▶ Escuchar la canción</button>
+          </article>
+        </div>
+        <p class="ab-note" id="ab-note">Síntesis en directo con Web Audio API en tu navegador. En NeuralSound, la canción se genera con IA y se abre en el DAW para mezclarla y exportarla.</p>
+      </div>
+    </section>
+
+    <!-- Estudio -->
+    <section class="section" id="estudio">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">El estudio</p>
+          <h2>Un estudio completo, no un cuadro de texto.</h2>
+          <p class="section-lede">Componer con IA es solo el principio. NeuralSound te da las herramientas para convertir una idea en una canción que suene a tu manera.</p>
+        </div>
+
+        <div class="studio-grid">
+          <article class="feature feature-composer">
+            <div class="feature-text">
+              <h3>Compositor con IA</h3>
+              <p>Describe la canción o escribe la letra. El compositor elige estructura, armonía, interpretación y voz. Tú eliges la versión que se queda.</p>
+              <ul class="chips" aria-label="Géneros disponibles">
+                <li>Pop</li><li>House</li><li>Trap</li><li>Techno</li><li>Reggaetón</li><li>Rock</li><li>R&amp;B</li><li>Hip-hop</li><li>Jazz</li><li>Latin</li>
+              </ul>
+            </div>
+            <div class="prompt-card" aria-hidden="true">
+              <div class="prompt-bar"><span></span><span></span><span></span></div>
+              <p class="prompt-label">Describe tu canción</p>
+              <p class="prompt-text">Balada synthwave sobre volver a casa de madrugada. Voz femenina suave, 96 BPM, estribillo luminoso.</p>
+              <div class="prompt-tags"><span>Synthwave</span><span>Español</span><span>Voz femenina</span></div>
+              <div class="prompt-progress"><span></span></div>
+              <p class="prompt-status">Componiendo letra, arreglos y voz…</p>
+            </div>
+          </article>
+
+          <article class="feature feature-daw">
+            <h3>DAW multipista</h3>
+            <p>Arrastra, corta y automatiza. Mezcla con buses, envíos y sidechain. Piano roll, instrumentos y efectos en el mismo sitio.</p>
+            <div class="daw-visual" aria-hidden="true">
+              <div class="daw-head"><span>Pista</span><span class="daw-bars" id="daw-bars"></span></div>
+              <div class="daw-row"><span class="daw-name">Batería</span><span class="daw-clip clip-a"></span></div>
+              <div class="daw-row"><span class="daw-name">Bajo</span><span class="daw-clip clip-b"></span></div>
+              <div class="daw-row"><span class="daw-name">Voz</span><span class="daw-clip clip-c"></span></div>
+              <div class="daw-playhead"></div>
+            </div>
+            <ul class="ticks">
+              <li>Piano roll y grabación</li>
+              <li>Buses, envíos y sidechain</li>
+              <li>Exporta WAV, FLAC o MP3</li>
+            </ul>
+          </article>
+
+          <article class="feature feature-ritmos">
+            <h3>Ritmos que te miran</h3>
+            <p>Una caja de ritmos con 128 cristales de obsidiana. Cada paso guarda un iris que se abre y se cierra con el golpe, como un ojo de verdad.</p>
+            <div class="eye-strip" aria-hidden="true">
+              <span style="--hit:#ff9569"></span>
+              <span style="--hit:#ff7498"></span>
+              <span style="--hit:#cc93ff"></span>
+              <span style="--hit:#5aead3"></span>
+              <span style="--hit:#5bc2ff"></span>
+              <span style="--hit:#ffd267"></span>
+              <span style="--hit:#a4a0ff"></span>
+              <span style="--hit:#92df89"></span>
+            </div>
+            <p class="small">Patrones, acentos, swing, secuencias y exportación a WAV. También puedes escucharlo en la demo de arriba.</p>
+          </article>
+
+          <article class="feature feature-library">
+            <h3>Tus canciones, en orden</h3>
+            <p>Guarda proyectos, versiones y pistas terminadas en tu biblioteca. Vuelve a abrirlos cuando quieras y descarga cada versión en la calidad que necesites.</p>
+            <div class="library-visual" aria-hidden="true">
+              <span class="cover cover-1"></span>
+              <span class="cover cover-2"></span>
+              <span class="cover cover-3"></span>
+              <span class="cover cover-4"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sound Playground -->
+    <section class="section playground" id="playground">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The Sound Playground</p>
+          <h2>Toca el sonido antes de crear tu cuenta.</h2>
+          <p class="section-lede">Un instrumento en vivo en tu navegador: pulsa las teclas o toca el lienzo cimático y mira cómo responde la frecuencia. Debajo, la caja de ritmos del estudio. Nada de esto pide registro.</p>
+        </div>
+        <div class="playground-grid">
+          <article class="synth" aria-labelledby="synth-title">
+            <header class="synth-head">
+              <div>
+                <p class="panel-kicker">Escultura sonora</p>
+                <h3 id="synth-title">Toca una frecuencia</h3>
+              </div>
+              <div class="synth-modes" role="group" aria-label="Timbre">
+                <button type="button" class="mode" data-voice="crystal" aria-pressed="true">Cristal</button>
+                <button type="button" class="mode" data-voice="titanium" aria-pressed="false">Titanio</button>
+                <button type="button" class="mode" data-voice="bass" aria-pressed="false">Bajo</button>
+              </div>
+            </header>
+            <div class="cymatic-shell">
+              <canvas id="cymatic" aria-hidden="true"></canvas>
+              <span class="cymatic-hint" aria-hidden="true">Toca el lienzo · teclas A S D F G H J K</span>
+            </div>
+            <div class="keys" id="keys" role="group" aria-label="Teclado pentatónico: teclas A S D F G H J K"></div>
+            <div class="synth-controls">
+              <label>Brillo <input id="synth-bright" type="range" min="0" max="100" value="62"></label>
+              <label>Eco <input id="synth-echo" type="range" min="0" max="100" value="28"></label>
+            </div>
+          </article>
+
+          <div class="hero-art ritual-wrap">
+            <div class="ritmos" aria-labelledby="ritmos-title">
+              <div class="ritmos-glow" aria-hidden="true"></div>
+              <div class="ritmos-head">
+                <div>
+                  <p class="ritmos-kicker">Caja de Ritmos · 128 cristales</p>
+                  <h2 id="ritmos-title">Cristales de obsidiana</h2>
+                </div>
+                <button class="play" id="pad-play" type="button" aria-pressed="false">
+                  <span class="play-icon" aria-hidden="true">▶</span><span id="pad-play-label">Escuchar</span>
+                </button>
+              </div>
+              <p class="ritmos-note">Cada ojo se abre, parpadea y crece cuando suena su golpe.</p>
+              <div class="pad-shell">
+                <div class="pad" id="pad" role="group" aria-label="Secuenciador de demostración, 8 instrumentos y 16 pasos"></div>
+              </div>
+              <div class="ritmos-foot">
+                <span>112 BPM · Patrón House</span>
+                <span>Clic para activar · Mayús + clic para acentuar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="section section-alt" id="como">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Cómo funciona</p>
+          <h2>Tres pasos entre la idea y la canción.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Cuenta tu idea</h3>
+            <p>Un género, un estado de ánimo, una historia. Escribe la letra si ya la tienes o deja que la escriba el compositor.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>La IA compone</h3>
+            <p>Voz, instrumentos, arreglos y mezcla en una canción completa. Puedes escuchar versiones antes de quedarte con una.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Termina a tu manera</h3>
+            <p>Abre la canción en el DAW, cambia el ritmo, el arreglo o la mezcla, y exporta el máster en WAV, FLAC o MP3.</p>
+          </li>
+        </ol>
+        <p class="steps-note">Cada canción con V1 Flash consume 10 créditos; los modelos superiores (solo con plan Premium) cuestan entre 20 y 30. Empezar es gratis: 100 créditos cada 24 horas. El DAW, la reproducción y las exportaciones no consumen créditos.</p>
+      </div>
+    </section>
+
+    <!-- Precios -->
+    <section class="section" id="precios">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Precios</p>
+          <h2>Gratis para empezar. Más cuando lo necesites.</h2>
+          <p class="section-lede">Todos los planes incluyen el DAW completo y 100 créditos gratuitos cada 24 horas. Los planes Creator, Pro y Studio añaden la licencia comercial y los modelos de IA superiores. Las recargas de créditos no incluyen licencia comercial ni modelos superiores: solo añaden créditos.</p>
+        </div>
+
+        <p class="launch-note"><span aria-hidden="true">●</span> Apertura de cuentas y pagos con Stripe en preparación. Estos son los precios de lanzamiento en euros; el IVA se calcula al pagar.</p>
+
+        <div class="plans">
+          <article class="plan plan-free">
+            <h3>Free</h3>
+            <p class="plan-price"><span class="amount">0 €</span><span class="period">para siempre</span></p>
+            <p class="plan-desc">Para probar el estudio sin prisa. Solo uso personal.</p>
+            <ul>
+              <li>100 créditos gratis cada 24 h</li>
+              <li>Hasta 10 canciones V1 Flash al día</li>
+              <li>DAW completo y exportaciones</li>
+              <li><strong>Sin licencia comercial</strong></li>
+              <li>Sin modelos superiores ni LoRA</li>
+            </ul>
+            <a class="btn plan-btn" href="/entrar/">Iniciar sesión</a>
+          </article>
+
+          <article class="plan">
+            <h3>Creator</h3>
+            <p class="plan-price"><span class="amount">4,99 €</span><span class="period">/ mes</span></p>
+            <p class="plan-desc">Para quien compone cada semana y quiere publicar.</p>
+            <ul>
+              <li><strong>Licencia comercial incluida</strong></li>
+              <li>500 créditos adicionales al mes</li>
+              <li>Modelos superiores: ACE-Step 1.5, YuE2 y ACE-Step 1.0</li>
+              <li>LoRA: voces y estilos propios</li>
+              <li>Conserva los 100 créditos diarios</li>
+            </ul>
+            <button class="btn plan-btn" type="button" disabled>Muy pronto</button>
+          </article>
+
+          <article class="plan plan-featured">
+            <span class="plan-badge">Recomendado</span>
+            <h3>Pro</h3>
+            <p class="plan-price"><span class="amount">9,99 €</span><span class="period">/ mes</span></p>
+            <p class="plan-desc">Para proyectos con más recorrido.</p>
+            <ul>
+              <li><strong>Licencia comercial incluida</strong></li>
+              <li>1.500 créditos adicionales al mes</li>
+              <li>Modelos superiores: ACE-Step 1.5, YuE2 y ACE-Step 1.0</li>
+              <li>LoRA: voces y estilos propios</li>
+              <li>Conserva los 100 créditos diarios</li>
+            </ul>
+            <button class="btn plan-btn" type="button" disabled>Muy pronto</button>
+          </article>
+
+          <article class="plan">
+            <h3>Studio</h3>
+            <p class="plan-price"><span class="amount">19,99 €</span><span class="period">/ mes</span></p>
+            <p class="plan-desc">Para quien vive de la música y publica muchos temas.</p>
+            <ul>
+              <li><strong>Licencia comercial incluida</strong></li>
+              <li>4.000 créditos adicionales al mes</li>
+              <li>Modelos superiores: ACE-Step 1.5, YuE2 y ACE-Step 1.0</li>
+              <li>LoRA: voces y estilos propios</li>
+              <li>Conserva los 100 créditos diarios</li>
+            </ul>
+            <button class="btn plan-btn" type="button" disabled>Muy pronto</button>
+          </article>
+        </div>
+
+        <h3 class="packs-title">Modelos de IA y créditos por canción</h3>
+        <div class="model-table-wrap">
+          <table class="model-table">
+            <caption>Los modelos superiores solo se pueden usar con un plan Premium activo (Creator, Pro o Studio).</caption>
+            <thead><tr><th scope="col">Modelo</th><th scope="col">Créditos por canción</th><th scope="col">Disponible en</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">V1 Flash</th><td>10</td><td>Free y planes Premium</td></tr>
+              <tr><th scope="row">ACE-Step 1.0</th><td>20</td><td>Solo planes Premium</td></tr>
+              <tr><th scope="row">ACE-Step 1.5</th><td>25</td><td>Solo planes Premium</td></tr>
+              <tr><th scope="row">YuE2</th><td>30</td><td>Solo planes Premium</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="packs-note">Equivalencias: 500 créditos Creator son 50 canciones V1 Flash, 25 con ACE-Step 1.0, 20 con ACE-Step 1.5 o 16 con YuE2. 1.500 créditos Pro son 150, 75, 60 o 50 canciones. 4.000 créditos Studio son 400, 200, 160 o 133 canciones. Los adaptadores LoRA no consumen créditos extra.</p>
+
+        <h3 class="packs-title">Recargas sin suscripción</h3>
+        <div class="packs">
+          <article class="pack">
+            <p class="pack-amount">100 créditos</p>
+            <p class="pack-desc">10 canciones V1 Flash</p>
+            <p class="pack-price">1,99 €</p>
+          </article>
+          <article class="pack">
+            <p class="pack-amount">500 créditos</p>
+            <p class="pack-desc">50 canciones V1 Flash</p>
+            <p class="pack-price">5,99 €</p>
+          </article>
+          <article class="pack">
+            <p class="pack-amount">1.500 créditos</p>
+            <p class="pack-desc">150 canciones V1 Flash</p>
+            <p class="pack-price">12,99 €</p>
+          </article>
+        </div>
+        <p class="packs-note">Pago único. Los créditos comprados se añaden cuando Stripe confirma el pago y no se retiran al cancelar una suscripción. Las recargas no incluyen licencia comercial ni modelos superiores: solo añaden créditos para V1 Flash.</p>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="section section-alt" id="preguntas">
+      <div class="wrap faq-wrap">
+        <div class="section-head">
+          <p class="kicker">Preguntas</p>
+          <h2>Lo que conviene saber antes de empezar.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>¿Necesito cuenta para ver la web?</summary>
+            <p>No. Puedes ver la web entera, el vídeo y la demo de la caja de ritmos sin iniciar sesión. Para usar el estudio y crear canciones con IA, usar créditos o contratar un plan, tienes que iniciar sesión o crear una cuenta. También puedes entrar en el estudio sin cuenta para mirar la interfaz y el DAW: al generar, el estudio te pide entrar.</p>
+          </details>
+          <details>
+            <summary>¿Qué incluye la cuenta gratuita?</summary>
+            <p>100 créditos cada 24 horas, que equivalen a 10 canciones V1 Flash al día. Los créditos gratuitos se reclaman una vez al día y no se acumulan. El plan Free es solo para uso personal: no incluye licencia comercial, modelos superiores ni LoRA. El DAW, la reproducción y las exportaciones no consumen créditos.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto cuesta una canción?</summary>
+            <p>Una canción con V1 Flash cuesta 10 créditos. Los modelos superiores cuestan 20 créditos (ACE-Step 1.0), 25 (ACE-Step 1.5) o 30 (YuE2) y solo se pueden usar con un plan Premium activo. La reserva se devuelve si la generación falla o si cancelas antes de que haya audio. Regenerar desde un punto crea otra versión y cuesta lo mismo que la canción.</p>
+          </details>
+          <details>
+            <summary>¿Los planes incluyen más canciones gratis?</summary>
+            <p>Sí. Los planes de pago añaden créditos mensuales a tu saldo. Los 100 créditos gratuitos de cada 24 horas siguen disponibles para todos los planes. Los créditos de pago no se retiran si cancelas la suscripción.</p>
+          </details>
+          <details>
+            <summary>¿Qué es la licencia comercial?</summary>
+            <p>Solo los planes Creator, Pro y Studio la incluyen, mientras el plan esté activo. Te permite usar con fines comerciales las canciones que crees con NeuralSound durante ese tiempo. El plan Free y las recargas de créditos no incluyen licencia comercial. Las canciones creadas mientras el plan estaba activo siguen cubiertas después de cancelar; las nuevas canciones comerciales necesitan un plan activo. La partitura automática (SheetSage2) usa un modelo con licencia no comercial y queda fuera de la licencia comercial.</p>
+          </details>
+          <details>
+            <summary>¿Qué modelos de IA incluye Premium?</summary>
+            <p>Los planes Premium desbloquean ACE-Step 1.0 (20 créditos), ACE-Step 1.5 (25 créditos) y YuE2 (30 créditos), además de adaptadores LoRA para voces y estilos propios. V1 Flash (10 créditos) está disponible para todos los planes. Al cancelar el plan, los modelos superiores y LoRA se bloquean de nuevo y quedan los créditos que hayas comprado.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se paga?</summary>
+            <p>Con tarjeta a través de Stripe, en euros. Las suscripciones se renuevan cada mes y se pueden cancelar desde el portal de facturación. Los pagos con Stripe se activarán al abrir las cuentas.</p>
+          </details>
+          <details>
+            <summary>¿Necesito tarjeta para probar el plan gratuito?</summary>
+            <p>No. El plan gratuito no pide tarjeta.</p>
+          </details>
+          <details>
+            <summary>¿Puedo descargar mis canciones?</summary>
+            <p>Sí. Puedes exportar tus pistas y proyectos en WAV, FLAC o MP3. Las descargas quedan fuera del control de la biblioteca: una vez guardadas en tu equipo, son tuyas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <span class="brand">
+          <svg class="brand-mark brand-wave" viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="wave-grad-f" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#5bc0ff"/>
+                <stop offset=".5" stop-color="#a78bff"/>
+                <stop offset="1" stop-color="#7a3fff"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#wave-grad-f)">
+              <rect x="2" y="16" width="3" height="8" rx="1.5"/>
+              <rect x="7.5" y="11" width="3" height="18" rx="1.5"/>
+              <rect x="13" y="5" width="3" height="30" rx="1.5"/>
+              <rect x="18.5" y="1" width="3" height="38" rx="1.5"/>
+              <rect x="24" y="7" width="3" height="26" rx="1.5"/>
+              <rect x="29.5" y="12" width="3" height="16" rx="1.5"/>
+              <rect x="35" y="16" width="3" height="8" rx="1.5"/>
+            </g>
+          </svg>
+          <span>NeuralSound</span>
+        </span>
+        <p>Estudio musical con IA. Escribe la idea. Nosotros ponemos el estudio.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Pie de página">
+        <a href="#video">Vídeo</a>
+        <a href="#estudio">El estudio</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="/entrar/">Iniciar sesión</a>
+      </nav>
+      <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/site.js" defer></script>
+  <script src="/experience.js" defer></script>
+</body>
+</html>

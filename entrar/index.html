@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · NeuralSound</title>
+  <meta name="description" content="Inicia sesión en NeuralSound para usar el estudio. La web se puede ver sin cuenta.">
+  <link rel="canonical" href="https://neuralsound.app/entrar/">
+  <meta name="theme-color" content="#05060b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-head" id="top">
+    <div class="wrap head-in">
+      <a class="brand" href="/" aria-label="NeuralSound, inicio">
+        <svg class="brand-mark brand-wave" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="wave-grad-e" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#5bc0ff"/>
+              <stop offset=".5" stop-color="#a78bff"/>
+              <stop offset="1" stop-color="#7a3fff"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#wave-grad-e)">
+            <rect x="2" y="16" width="3" height="8" rx="1.5"/>
+            <rect x="7.5" y="11" width="3" height="18" rx="1.5"/>
+            <rect x="13" y="5" width="3" height="30" rx="1.5"/>
+            <rect x="18.5" y="1" width="3" height="38" rx="1.5"/>
+            <rect x="24" y="7" width="3" height="26" rx="1.5"/>
+            <rect x="29.5" y="12" width="3" height="16" rx="1.5"/>
+            <rect x="35" y="16" width="3" height="8" rx="1.5"/>
+          </g>
+        </svg>
+        <span>NeuralSound</span>
+      </a>
+      <nav class="head-nav" aria-label="Principal">
+        <a href="/#video">Vídeo</a>
+        <a href="/#estudio">El estudio</a>
+        <a href="/#como">Cómo funciona</a>
+        <a href="/#precios">Precios</a>
+        <a href="/#preguntas">Preguntas</a>
+      </nav>
+      <div class="head-actions">
+        <a class="btn btn-small btn-primary" href="/entrar/" aria-current="page">Iniciar sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="signin-page">
+    <div class="wrap signin-wrap">
+      <section class="signin-card" aria-labelledby="signin-title">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Tu cuenta de NeuralSound</p>
+        <h1 id="signin-title">Iniciar sesión</h1>
+        <p class="lede">La web se puede ver sin cuenta. Para usar el estudio y crear canciones con IA, entra con tu cuenta.</p>
+        <div class="signin-actions" id="studio-actions" hidden>
+          <a class="btn btn-primary" id="signin-studio" href="http://127.0.0.1:23765/?signin=1" rel="noopener">Iniciar sesión en el estudio</a>
+          <a class="btn btn-ghost" id="signin-guest" href="http://127.0.0.1:23765/" rel="noopener">Entrar sin iniciar sesión</a>
+        </div>
+        <p class="studio-check" id="studio-check" role="status" aria-live="polite">
+          <span class="studio-spinner" aria-hidden="true"></span>
+          <span id="studio-check-text">Comprobando si el estudio está disponible…</span>
+        </p>
+        <section class="studio-notice" id="studio-notice" aria-labelledby="studio-notice-title" hidden>
+          <p class="studio-kicker">Estudio en tu equipo</p>
+          <h2 id="studio-notice-title">Abre el estudio en tu equipo</h2>
+          <p id="studio-notice-text"></p>
+          <ol class="studio-steps" id="studio-steps"></ol>
+          <div class="studio-notice-actions">
+            <button class="btn btn-primary" id="studio-retry" type="button">Comprobar de nuevo</button>
+          </div>
+          <p class="studio-hint" id="studio-hint"></p>
+        </section>
+        <p class="signin-note" id="signin-note" hidden>Con <strong>Entrar sin iniciar sesión</strong> puedes mirar la interfaz, la biblioteca y el DAW. Para generar canciones con IA, usar créditos o tus planes, el estudio te pedirá iniciar sesión o crear una cuenta.</p>
+        <ul class="signin-facts">
+          <li>Entra con Google, Discord o Telegram, o crea una cuenta local en tu equipo.</li>
+          <li>Cada cuenta empieza con 100 créditos gratis cada 24 horas: 10 canciones V1 Flash al día.</li>
+          <li>Los planes Premium añaden licencia comercial, modelos superiores y más créditos.</li>
+        </ul>
+        <p class="signin-back"><a href="/">← Volver a la web</a></p>
+      </section>
+      <noscript>
+        <p class="studio-noscript">Sin JavaScript esta página no puede comprobar si el estudio está abierto. Ejecuta <code>start-elite-sound.cmd</code> en tu equipo y abre <a href="http://127.0.0.1:23765/?signin=1">el estudio</a>, o activa JavaScript y vuelve a cargar.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      // La dirección del estudio viene de /config.js (window.NEURSLSOUND_STUDIO).
+      // Antes de mostrar los botones se comprueba si el estudio responde ahí.
+      // Si no responde, se explica cómo abrirlo en el equipo en vez de dejar
+      // botones que llevan a una página caída.
+      const FALLBACK = "http://127.0.0.1:23765/";
+      const $ = (id) => document.getElementById(id);
+      const actions = $("studio-actions");
+      const note = $("signin-note");
+      const check = $("studio-check");
+      const checkText = $("studio-check-text");
+      const notice = $("studio-notice");
+      const noticeTitle = $("studio-notice-title");
+      const noticeText = $("studio-notice-text");
+      const steps = $("studio-steps");
+      const hint = $("studio-hint");
+      const retry = $("studio-retry");
+      const studioLink = $("signin-studio");
+      const guestLink = $("signin-guest");
+
+      const base = window.NEURSLSOUND_STUDIO || FALLBACK;
+      let studio = null;
+      try { studio = new URL(base, location.href); } catch (e) { studio = null; }
+      if (studio && !/^https?:$/.test(studio.protocol)) studio = null;
+
+      let signInHref = base, studioHref = base;
+      if (studio) {
+        const signIn = new URL(studio.href);
+        signIn.searchParams.set("signin", "1");
+        signInHref = signIn.href;
+        studioHref = studio.href;
+      }
+      if (studioLink) studioLink.href = signInHref;
+      if (guestLink) guestLink.href = studioHref;
+
+      const isLoopbackHost = (h) => h === "localhost" || h === "[::1]" || h === "::1" || /^127\./.test(h) || /\.localhost$/.test(h);
+      const pageLocal = isLoopbackHost(location.hostname);
+      const studioLoopback = !!studio && isLoopbackHost(studio.hostname);
+      const isChromium = /(Chrome|Chromium|Edg|OPR)\//.test(navigator.userAgent || "");
+      // En Chrome, una web publicada (https) que llama a 127.0.0.1 necesita el permiso
+      // «acceso a la red local». Solo se sondea sola si el permiso ya está concedido;
+      // si no, se muestra el aviso y se sondea al pulsar «Comprobar de nuevo».
+      const needsPermission = studioLoopback && !pageLocal && isChromium;
+      let autoProbeAllowed = !needsPermission;
+
+      function code(text) {
+        const el = document.createElement("code");
+        el.textContent = text;
+        return el;
+      }
+      function fillSteps(items) {
+        steps.textContent = "";
+        items.forEach((parts) => {
+          const li = document.createElement("li");
+          parts.forEach((p) => li.append(typeof p === "string" ? document.createTextNode(p) : p));
+          steps.append(li);
+        });
+      }
+
+      function show(view) {
+        if (check) check.hidden = view !== "checking";
+        if (actions) actions.hidden = view !== "ready";
+        if (note) note.hidden = view !== "ready";
+        if (notice) notice.hidden = view !== "down";
+      }
+
+      // reason: "refused" (se pulsó y no respondió) o "initial" (aún sin permiso del navegador).
+      function showDown(reason) {
+        if (isLoopbackHost(studio ? studio.hostname : "")) {
+          noticeTitle.textContent = "Abre el estudio en tu equipo";
+          noticeText.textContent = "";
+          noticeText.append(reason === "refused" ? "La web ha buscado el estudio en " : "El estudio se ejecuta en tu ordenador, no en Internet. Esta página lo abre en ", code(studioHref || base));
+          if (reason === "refused") noticeText.append(" y no ha recibido respuesta. El estudio se ejecuta en tu ordenador, no en Internet.");
+          else noticeText.append(".");
+          fillSteps([
+            ["Abre la carpeta de NeuralSound en tu equipo."],
+            ["Haz doble clic en ", code("start-elite-sound.cmd"), " (o en ", code("Abrir-Estudio-Comercial.cmd"), "). Se abrirá una ventana y el estudio arrancará; la primera vez puede tardar unos minutos."],
+            ["Cuando el estudio esté listo, pulsa «Comprobar de nuevo» y acepta el permiso del navegador si lo pide."]
+          ]);
+          hint.textContent = "";
+          hint.append("Si ya estaba abierto y sigue sin responder, revisa que la dirección de ", code("config.js"), " coincide con la que muestra la ventana del estudio.");
+        } else {
+          noticeTitle.textContent = "El estudio no responde";
+          noticeText.textContent = "";
+          noticeText.append("La web ha buscado el estudio en ", code(studioHref || base), " y no ha recibido respuesta. Puede que esté apagado o que falle la conexión.");
+          fillSteps([
+            ["Comprueba tu conexión a Internet."],
+            ["Pulsa «Comprobar de nuevo» dentro de unos segundos."]
+          ]);
+          hint.textContent = "";
+          hint.append("Si el estudio está en tu equipo, ábrelo con ", code("start-elite-sound.cmd"), " y vuelve a intentarlo.");
+        }
+        show("down");
+      }
+
+      // Solo vale «granted» del permiso de loopback: otros permisos de red local no lo cubren.
+      function probePermission() {
+        const names = ["loopback-network"];
+        return new Promise((resolve) => {
+          if (!navigator.permissions || !navigator.permissions.query) { resolve(false); return; }
+          let done = false;
+          const finish = (v) => { if (!done) { done = true; resolve(v); } };
+          const timer = setTimeout(() => finish(false), 900);
+          const tryName = (i) => {
+            if (i >= names.length) { clearTimeout(timer); finish(false); return; }
+            let q;
+            try { q = navigator.permissions.query({ name: names[i] }); } catch (e) { tryName(i + 1); return; }
+            if (!q || typeof q.then !== "function") { tryName(i + 1); return; }
+            q.then((st) => {
+              if (st && st.state === "granted") { clearTimeout(timer); finish(true); }
+              else tryName(i + 1);
+            }).catch(() => tryName(i + 1));
+          };
+          tryName(0);
+        });
+      }
+
+      let probeId = 0;
+      function probe() {
+        const id = ++probeId;
+        show("checking");
+        if (checkText) checkText.textContent = "Comprobando si el estudio está disponible…";
+        if (!studio) { showDown("refused"); return; }
+        const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 2800);
+        const opts = { method: "GET", mode: "no-cors", cache: "no-store", credentials: "omit", redirect: "follow" };
+        if (ctrl) opts.signal = ctrl.signal;
+        // En Chrome, declarar el espacio de direcciones evita que se bloquee por contenido mixto.
+        if (needsPermission) opts.targetAddressSpace = "loopback";
+        fetch(studio.href, opts)
+          .then(() => { clearTimeout(timer); if (id === probeId) show("ready"); })
+          .catch(() => { clearTimeout(timer); if (id === probeId) showDown("refused"); });
+      }
+
+      // El diálogo de permiso de Chrome puede tardar más que la sonda: si el permiso
+      // pasa a concedido con el aviso visible, se sondea otra vez sin pulsar nada.
+      function watchPermission() {
+        if (!needsPermission || !navigator.permissions || !navigator.permissions.query) return;
+        let q;
+        try { q = navigator.permissions.query({ name: "loopback-network" }); } catch (e) { return; }
+        if (!q || typeof q.then !== "function") return;
+        q.then((st) => {
+          if (!st || typeof st.addEventListener !== "function") return;
+          st.addEventListener("change", () => {
+            if (st.state !== "granted") return;
+            autoProbeAllowed = true;
+            if (notice && !notice.hidden) probe();
+          });
+        }).catch(() => {});
+      }
+      watchPermission();
+
+      if (retry) retry.addEventListener("click", () => probe());
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && autoProbeAllowed && notice && !notice.hidden) probe();
+      });
+
+      if (needsPermission) {
+        probePermission().then((granted) => {
+          autoProbeAllowed = granted;
+          if (granted) probe(); else showDown("initial");
+        });
+      } else {
+        probe();
+      }
+    })();
+  </script>
+</body>
+</html>
