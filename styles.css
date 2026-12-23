@@ -489,6 +489,66 @@ img, svg { display: block; }
 .film-actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; }
 .film-download { max-width: 100%; white-space: normal; text-align: center; }
 .film figcaption { margin-top: 16px; color: var(--dim); font-size: .88rem; }
+.film-player::cue {
+  background: rgba(6, 6, 11, .85);
+  color: #f7f5ef;
+  font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.film-transcript {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .022);
+  overflow: hidden;
+}
+.film-transcript summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 22px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: color .2s, background .2s;
+}
+.film-transcript summary::-webkit-details-marker { display: none; }
+.film-transcript summary::after {
+  content: "+";
+  flex: none;
+  font: 400 1.35rem/1 var(--display);
+  color: var(--dim);
+  transition: transform .22s var(--ease), color .2s;
+}
+.film-transcript[open] summary::after { transform: rotate(45deg); color: var(--jade); }
+.film-transcript summary:hover { color: #fff; background: rgba(255, 255, 255, .03); }
+.film-transcript-note { padding: 14px 22px 0; color: var(--dim); font-size: .84rem; }
+.film-transcript ol {
+  display: grid;
+  gap: 9px;
+  padding: 14px 22px 22px;
+}
+.film-transcript li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.film-transcript time {
+  color: var(--dim);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+/* En pantallas pequeñas el subtítulo nativo queda diminuto: se agranda un poco. */
+@media (max-width: 520px) {
+  .film-player::cue {
+    font: 500 13px/1.32 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+}
 
 /* ---------- Studio bento ---------- */
 

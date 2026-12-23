@@ -1,0 +1,256 @@
+/* NeuralSound — página /docs/ (documentación y guía de uso) */
+
+.docs-page { padding: 54px 0 96px; }
+
+.docs-head { max-width: 52rem; }
+.docs-head h1 {
+  margin-top: 16px;
+  font: 700 clamp(2.8rem, 6vw, 4.4rem)/.98 var(--display);
+  letter-spacing: -.035em;
+  background: linear-gradient(118deg, #fdfbf6 30%, #cfc9e6 72%, #a9e8de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: .06em;
+  width: fit-content;
+}
+.docs-head .lede { max-width: 44rem; }
+.head-nav a[aria-current="page"] { color: var(--text); }
+
+.docs-jump { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+.docs-jump a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, .03);
+  color: var(--muted);
+  font-size: .87rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.docs-jump a:hover {
+  color: var(--text);
+  border-color: rgba(196, 178, 255, .65);
+  background: rgba(122, 63, 255, .14);
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 46px;
+}
+
+.docs-toc { position: sticky; top: 92px; }
+.docs-toc-title {
+  margin-bottom: 10px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.docs-toc nav { display: grid; }
+.docs-toc a {
+  padding: 8px 0 8px 14px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color .2s, border-color .2s;
+}
+.docs-toc a:hover { color: var(--text); }
+.docs-toc a.is-current { color: var(--text); border-left-color: var(--violet); }
+
+.docs-body { min-width: 0; max-width: 52rem; }
+.docs-sec { scroll-margin-top: 92px; }
+.docs-sec + .docs-sec { margin-top: 58px; padding-top: 46px; border-top: 1px solid var(--line); }
+.docs-kicker {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+.docs-body h2 {
+  margin-top: 10px;
+  font: 600 clamp(1.65rem, 3.2vw, 2.3rem)/1.08 var(--display);
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+.docs-body h3 {
+  margin: 30px 0 10px;
+  font: 600 1.18rem/1.25 var(--display);
+  letter-spacing: -.015em;
+}
+.docs-body p {
+  margin-top: 12px;
+  max-width: 70ch;
+  color: #cfccd9;
+  font-size: .98rem;
+  line-height: 1.66;
+}
+.docs-body p strong { color: var(--text); }
+.docs-body a:not(.btn) {
+  color: var(--sky);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(91, 194, 255, .35);
+}
+.docs-body a:not(.btn):hover { border-bottom-color: currentColor; }
+
+.docs-body code {
+  font: 500 .85em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(122, 63, 255, .18);
+  border: 1px solid rgba(167, 139, 255, .24);
+  color: #eee9ff;
+  overflow-wrap: anywhere;
+}
+.docs-body pre {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03);
+  overflow-x: auto;
+}
+.docs-body pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: .84rem;
+  line-height: 1.65;
+  color: #dcd9ea;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.docs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.docs-cards > div {
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .022);
+}
+.docs-cards dt {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.docs-cards dd { margin-top: 8px; font-size: .9rem; line-height: 1.5; color: #cfccd9; }
+
+.docs-steps { counter-reset: dstep; margin-top: 8px; }
+.docs-steps > li {
+  counter-increment: dstep;
+  position: relative;
+  padding: 18px 0 18px 56px;
+  border-bottom: 1px solid var(--line);
+}
+.docs-steps > li:last-child { border-bottom: 0; }
+.docs-steps > li::before {
+  content: counter(dstep, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font: 700 .82rem/1 var(--display);
+  letter-spacing: .02em;
+  color: #fff;
+  background: linear-gradient(160deg, rgba(122, 63, 255, .55), rgba(91, 192, 255, .22));
+  border: 1px solid rgba(167, 139, 255, .38);
+}
+.docs-steps h3 { margin: 0 0 4px; font: 600 1.1rem/1.3 var(--display); letter-spacing: -.012em; }
+.docs-steps p { margin-top: 0; }
+
+.docs-list { display: grid; gap: 9px; margin-top: 14px; max-width: 72ch; }
+.docs-list li { position: relative; padding-left: 18px; color: #cfccd9; font-size: .95rem; line-height: 1.6; }
+.docs-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 8px rgba(167, 139, 255, .6);
+}
+
+.docs-note {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(167, 139, 255, .25);
+  background: rgba(122, 63, 255, .08);
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.docs-body .model-table-wrap { margin-top: 14px; }
+.docs-body .model-table { font-size: .88rem; }
+.docs-doc-table tbody th { white-space: nowrap; }
+.docs-doc-table tbody th code { white-space: nowrap; }
+
+.docs-faq { border-top: 1px solid var(--line); margin-top: 18px; }
+/* Texto normal (no flex) para que las preguntas largas parten de línea en móvil. */
+.docs-faq summary { display: block; position: relative; padding-right: 34px; }
+.docs-faq summary::after { position: absolute; top: 50%; right: 0; margin-top: -.5em; }
+.docs-faq details p { max-width: 70ch; }
+
+.docs-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+@media (max-width: 960px) {
+  .docs-page { padding: 40px 0 72px; }
+  .docs-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 34px; }
+  /* En pantallas pequeñas se usan los chips de arriba; el índice lateral se oculta. */
+  .docs-toc { display: none; }
+}
+
+@media (max-width: 620px) {
+  /* Mismo comportamiento que la portada: en móvil solo se muestra «Crear cuenta». */
+  .head-actions .btn-ghost { display: none; }
+}
+
+@media (max-width: 720px) {
+  .docs-cards { grid-template-columns: minmax(0, 1fr); }
+  /* En móvil, las tablas de documento y carpeta se leen como fichas apiladas. */
+  .docs-doc-table, .docs-doc-table tbody, .docs-doc-table tr, .docs-doc-table th, .docs-doc-table td { display: block; }
+  .docs-doc-table thead { display: none; }
+  .docs-doc-table tbody tr { padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  .docs-doc-table tbody tr:last-child { border-bottom: 0; }
+  .docs-doc-table tbody th, .docs-doc-table tbody td { padding: 0; border: 0; }
+  .docs-doc-table tbody th { margin-bottom: 6px; }
+  .docs-doc-table tbody th code { white-space: nowrap; }
+  .docs-doc-table tbody td { font-size: .86rem; line-height: 1.55; }
+  /* Tablas de datos (modelos, planes y recargas): una ficha por fila con etiquetas. */
+  .docs-body .docs-stack, .docs-body .docs-stack tbody, .docs-body .docs-stack tr, .docs-body .docs-stack th, .docs-body .docs-stack td { display: block; }
+  .docs-body .docs-stack thead { display: none; }
+  .docs-body .docs-stack tbody tr { padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  .docs-body .docs-stack tbody tr:last-child { border-bottom: 0; }
+  .docs-body .docs-stack tbody th, .docs-body .docs-stack tbody td { padding: 0; border: 0; }
+  .docs-body .docs-stack tbody th { margin-bottom: 6px; font-size: .98rem; }
+  .docs-body .docs-stack tbody td { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 12px; padding: 2px 0; font-size: .86rem; line-height: 1.5; }
+  .docs-body .docs-stack tbody td::before { content: attr(data-label); color: var(--dim); font-size: .7rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; padding-top: .2em; }
+  .docs-steps > li { padding-left: 50px; }
+  .docs-body h3 { margin-top: 26px; }
+  .docs-cta .btn { width: 100%; }
+}

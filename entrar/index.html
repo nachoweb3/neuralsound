@@ -48,6 +48,7 @@
         <a href="/#como">Cómo funciona</a>
         <a href="/#precios">Precios</a>
         <a href="/#preguntas">Preguntas</a>
+        <a href="/docs/">Docs</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn-small btn-primary" href="/entrar/" aria-current="page">Iniciar sesión</a>
@@ -84,6 +85,7 @@
           <li>Entra con Google, Discord o Telegram, o crea una cuenta local en tu equipo.</li>
           <li>Cada cuenta empieza con 100 créditos gratis cada 24 horas: 10 canciones V1 Flash al día.</li>
           <li>Los planes Premium añaden licencia comercial, modelos superiores y más créditos.</li>
+          <li>Invita a amigos: tu amigo recibe 50 créditos extra y tú ganas 100 cuando hace su primera compra.</li>
         </ul>
         <p class="signin-back"><a href="/">← Volver a la web</a></p>
       </section>
@@ -127,10 +129,17 @@
       try { studio = new URL(base, location.href); } catch (e) { studio = null; }
       if (studio && !/^https?:$/.test(studio.protocol)) studio = null;
 
+      // Conserva el código de referido y el plan elegido al pasar al estudio.
+      const entry = new URLSearchParams(location.search);
+      const refCode = (entry.get("ref") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 16).toUpperCase();
+      const planRaw = (entry.get("plan") || "").toLowerCase();
+      const planSku = ["creator", "pro", "studio", "pack_100", "pack_500", "pack_1500"].includes(planRaw) ? planRaw : "";
       let signInHref = base, studioHref = base;
       if (studio) {
         const signIn = new URL(studio.href);
         signIn.searchParams.set("signin", "1");
+        if (refCode) signIn.searchParams.set("ref", refCode);
+        if (planSku) signIn.searchParams.set("plan", planSku);
         signInHref = signIn.href;
         studioHref = studio.href;
       }

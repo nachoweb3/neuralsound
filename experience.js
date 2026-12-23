@@ -664,8 +664,13 @@
       const c = NSAudio.ensure();
       audio = new Audio();
       audio.preload = "none";
-      audio.addEventListener("play", () => setPlaying(true));
-      audio.addEventListener("pause", () => setPlaying(false));
+      // El icono se deriva del estado real del elemento (!paused && !ended) en
+      // cada evento, no de un booleano que pueda quedar desfasado.
+      audio.addEventListener("play", syncPlaying);
+      audio.addEventListener("playing", syncPlaying);
+      audio.addEventListener("pause", syncPlaying);
+      audio.addEventListener("emptied", syncPlaying);
+      audio.addEventListener("abort", syncPlaying);
       audio.addEventListener("ended", () => {
         if (trackList.length > 1) select(idx + 1, true);
         else setPlaying(false);
@@ -698,20 +703,32 @@
       if (bar) bar.style.width = "0%";
       if (timeEl) timeEl.textContent = "0:00 / 0:30";
     }
+    // Estado real del audio. La UI y los botones deciden con esto, nunca con un
+    // booleano aparte que solo cambia cuando llega un evento del navegador.
+    function isOn() { return !!(audio && !audio.paused && !audio.ended); }
+    function syncPlaying() { const on = isOn(); if (on !== playing) setPlaying(on); }
     function start() {
       const a = audioEl();
       NSAudio.ensure();
       if (!a.getAttribute("src")) a.src = new URL(trackList[idx].src, location.href).href;
       try { Demo.stop(); } catch (e) { /* ignore */ }
       const p = a.play();
-      if (p && p.catch) p.catch((err) => {
-        if (err && err.name === "AbortError") return;
-        setPlaying(false);
-        if (note) note.textContent = (err && err.name === "NotAllowedError") ? idleNote() : "no se pudo reproducir · prueba otra canción";
+      syncPlaying();
+      if (p && p.then) p.then(syncPlaying, (err) => {
+        // Si el rechazo no impide que suene (p. ej. AbortError por otra llamada),
+        // el icono sigue el estado real; solo vuelve a ▶ si de verdad está en pausa.
+        syncPlaying();
+        if (a.paused || a.ended) {
+          if (note) note.textContent = (err && err.name === "NotAllowedError") ? idleNote() : "no se pudo reproducir · prueba otra canción";
+        }
       });
     }
-    function pause() { if (audio && playing) { try { audio.pause(); } catch (e) { /* ignore */ } } }
-    function toggle() { if (playing) pause(); else start(); }
+    function pause() {
+      if (!audio || audio.paused) return;
+      try { audio.pause(); } catch (e) { /* ignore */ }
+      syncPlaying();
+    }
+    function toggle() { if (isOn()) pause(); else start(); }
     function select(i, autoplay) {
       idx = ((i % trackList.length) + trackList.length) % trackList.length;
       const a = audioEl();
@@ -719,12 +736,17 @@
       try { a.pause(); } catch (e) { /* ignore */ }
       a.src = new URL(t.src, location.href).href;
       paintTrack();
-      if (autoplay) start();
+      if (autoplay) start(); else syncPlaying();
     }
     btn.addEventListener("click", toggle);
     if (playBtn) playBtn.addEventListener("click", toggle);
-    if (prevBtn) prevBtn.addEventListener("click", () => select(idx - 1, playing));
-    if (nextBtn) nextBtn.addEventListener("click", () => select(idx + 1, playing));
+    if (prevBtn) prevBtn.addEventListener("click", () => select(idx - 1, isOn()));
+    if (nextBtn) nextBtn.addEventListener("click", () => select(idx + 1, isOn()));
+    // Si el navegador pausa o reanuda el audio por su cuenta (pestaña en segundo
+    // plano, caché de ida y vuelta, otra salida de audio), el icono se resincroniza.
+    document.addEventListener("visibilitychange", syncPlaying);
+    window.addEventListener("pageshow", syncPlaying);
+    window.addEventListener("focus", syncPlaying);
     if (progress) progress.hidden = false;
     if (listEl) {
       listEl.textContent = "";

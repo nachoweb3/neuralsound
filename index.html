@@ -69,6 +69,7 @@
         <a href="#playground">Playground</a>
         <a href="#precios">Precios</a>
         <a href="#preguntas">Preguntas</a>
+        <a href="/docs/">Docs</a>
       </nav>
       <div class="head-tools">
         <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Activar sonido de interfaz">
@@ -178,19 +179,40 @@
     <section class="section section-alt" id="video">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">Vídeo · 60 segundos · En inglés</p>
+          <p class="kicker">Vídeo · 60 segundos · Voz en inglés, subtítulos en español</p>
           <h2>Así suena NeuralSound.</h2>
           <p class="section-lede">Del primer prompt al máster: compositor, biblioteca, DAW, mezclador, los 128 cristales de Ritmos, 808, portadas y tu cuenta, en un minuto.</p>
         </div>
         <figure class="film">
-          <video class="film-player" controls playsinline preload="metadata" poster="/video/neuralsound-film-poster.jpg" width="1280" height="720" aria-label="Vídeo de presentación de NeuralSound, 60 segundos">
+          <video class="film-player" controls playsinline preload="metadata" poster="/video/neuralsound-film-poster.jpg" width="1280" height="720" aria-label="Vídeo de presentación de NeuralSound, 60 segundos, con subtítulos en español">
             <source src="/video/neuralsound-film.mp4" type="video/mp4">
+            <track kind="subtitles" src="/video/neuralsound-film.es.vtt" srclang="es" label="Español" default>
             Tu navegador no puede reproducir el vídeo. <a href="/video/neuralsound-film.mp4">Descarga el vídeo</a>.
           </video>
           <div class="film-actions">
-            <a class="btn btn-ghost film-download" href="/video/neuralsound-film-1080p60.mp4" download="neuralsound-film-1080p60.mp4">Descargar el tráiler en 1080p60 (40,9 MB)</a>
+            <a class="btn btn-ghost film-download" href="/video/neuralsound-film-1080p60.mp4" download="neuralsound-film-1080p60.mp4">Descargar el tráiler en 1080p60 (41,0 MB)</a>
           </div>
-          <figcaption>60 segundos · Música orquestal ritual a 68 BPM · Voz en inglés · Interfaz real de NeuralSound.</figcaption>
+          <figcaption>60 segundos · Música orquestal ritual a 68 BPM · Voz en inglés con subtítulos en español · Interfaz real de NeuralSound.</figcaption>
+          <details class="film-transcript">
+            <summary>Transcripción en español</summary>
+            <p class="film-transcript-note">Traducción de la locución en inglés, con el minuto en que empieza cada frase.</p>
+            <ol>
+              <li><time datetime="00:00:01">0:01</time><span>Esto no es solo una caja de ritmos.</span></li>
+              <li><time datetime="00:00:03">0:03</time><span>Es NeuralSound: un estudio completo para cualquier estilo.</span></li>
+              <li><time datetime="00:00:06">0:06</time><span>Componer: describe tu canción, elige un estilo y añade letra o una referencia.</span></li>
+              <li><time datetime="00:00:12">0:12</time><span>Biblioteca: guarda canciones, crea listas y separa pistas.</span></li>
+              <li><time datetime="00:00:16">0:16</time><span>Canción actual: tempo, tonalidad, partitura y nuevas versiones.</span></li>
+              <li><time datetime="00:00:20">0:20</time><span>Portadas: arte para cada canción.</span></li>
+              <li><time datetime="00:00:23">0:23</time><span>DAW: graba, corta, edita MIDI y abre el piano roll o FX Master.</span></li>
+              <li><time datetime="00:00:28">0:28</time><span>Mezclador: volumen, paneo, efectos y máster.</span></li>
+              <li><time datetime="00:00:31">0:31</time><span>Ritmos: 128 cristales que parpadean y crecen con cada golpe. Prueba estilos, swing, variación y secuencia.</span></li>
+              <li><time datetime="00:00:40">0:40</time><span>808, pads y sampler: toca todos los instrumentos. El piano roll escribe melodías.</span></li>
+              <li><time datetime="00:00:45">0:45</time><span>Comunidad: comparte tu perfil y tus canciones.</span></li>
+              <li><time datetime="00:00:48">0:48</time><span>Créditos y Mi cuenta: recarga diaria y acceso seguro.</span></li>
+              <li><time datetime="00:00:52">0:52</time><span>Ajustes y Efectos: idioma, tema y rendimiento.</span></li>
+              <li><time datetime="00:00:56">0:56</time><span>NeuralSound: tu próxima canción empieza con una línea.</span></li>
+            </ol>
+          </details>
         </figure>
       </div>
     </section>
@@ -391,7 +413,7 @@
           <p class="section-lede">Todos los planes incluyen el DAW completo y 100 créditos gratuitos cada 24 horas. Los planes Creator, Pro y Studio añaden la licencia comercial y los modelos de IA superiores. Las recargas de créditos no incluyen licencia comercial ni modelos superiores: solo añaden créditos.</p>
         </div>
 
-        <p class="launch-note"><span aria-hidden="true">●</span> Apertura de cuentas y pagos con Stripe en preparación. Estos son los precios de lanzamiento en euros; el IVA se calcula al pagar.</p>
+        <p class="launch-note"><span aria-hidden="true">●</span> Pago seguro con Stripe. Precios de lanzamiento en euros; el IVA se calcula al pagar. Los créditos y el plan se activan cuando Stripe confirma el pago.</p>
 
         <div class="plans">
           <article class="plan plan-free">
@@ -419,7 +441,7 @@
               <li>LoRA: voces y estilos propios</li>
               <li>Conserva los 100 créditos diarios</li>
             </ul>
-            <button class="btn plan-btn" type="button" disabled>Muy pronto</button>
+            <a class="btn plan-btn" href="/entrar/?plan=creator">Elegir Creator</a>
           </article>
 
           <article class="plan plan-featured">
@@ -434,7 +456,7 @@
               <li>LoRA: voces y estilos propios</li>
               <li>Conserva los 100 créditos diarios</li>
             </ul>
-            <button class="btn plan-btn" type="button" disabled>Muy pronto</button>
+            <a class="btn plan-btn" href="/entrar/?plan=pro">Elegir Pro</a>
           </article>
 
           <article class="plan">
@@ -448,7 +470,7 @@
               <li>LoRA: voces y estilos propios</li>
               <li>Conserva los 100 créditos diarios</li>
             </ul>
-            <button class="btn plan-btn" type="button" disabled>Muy pronto</button>
+            <a class="btn plan-btn" href="/entrar/?plan=studio">Elegir Studio</a>
           </article>
         </div>
 
@@ -523,7 +545,11 @@
           </details>
           <details>
             <summary>¿Cómo se paga?</summary>
-            <p>Con tarjeta a través de Stripe, en euros. Las suscripciones se renuevan cada mes y se pueden cancelar desde el portal de facturación. Los pagos con Stripe se activarán al abrir las cuentas.</p>
+            <p>Con tarjeta a través de Stripe, en euros. Las suscripciones se renuevan cada mes y se pueden cancelar desde el portal de facturación. Los créditos y el plan se activan automáticamente cuando Stripe confirma el pago.</p>
+          </details>
+          <details>
+            <summary>¿Cómo funcionan los referidos?</summary>
+            <p>Cada cuenta tiene un código y un enlace de invitación. Tu amigo recibe 50 créditos extra al canjearlo y tú recibes 100 créditos extra cuando tu amigo hace su primera compra. El código se canjea una sola vez por cuenta y antes de la primera compra. El límite es de 20 amigos con recompensa por cuenta.</p>
           </details>
           <details>
             <summary>¿Necesito tarjeta para probar el plan gratuito?</summary>
@@ -570,6 +596,7 @@
         <a href="#como">Cómo funciona</a>
         <a href="#precios">Precios</a>
         <a href="#preguntas">Preguntas</a>
+        <a href="/docs/">Docs</a>
         <a href="/entrar/">Iniciar sesión</a>
       </nav>
       <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
