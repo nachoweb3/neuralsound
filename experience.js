@@ -631,7 +631,7 @@
     const bar = $("#track-bar-fill"), timeEl = $("#track-time"), listEl = $("#track-list");
     const note = $("#hero-listen-note"), progress = $("#track-progress");
     if (!root || !btn || !trackList.length) return null;
-    let idx = 0, audio = null, playing = false;
+    let idx = 0, audio = null, playing = false, armTimer = 0;
     const pills = [];
 
     function fmt(sec) {
@@ -669,14 +669,23 @@
       audio.addEventListener("play", syncPlaying);
       audio.addEventListener("playing", syncPlaying);
       audio.addEventListener("pause", syncPlaying);
+      audio.addEventListener("ended", syncPlaying);
       audio.addEventListener("emptied", syncPlaying);
       audio.addEventListener("abort", syncPlaying);
+      audio.addEventListener("error", syncPlaying);
+      audio.addEventListener("seeking", syncPlaying);
+      audio.addEventListener("seeked", syncPlaying);
+      audio.addEventListener("waiting", syncPlaying);
+      audio.addEventListener("stalled", syncPlaying);
+      audio.addEventListener("canplay", syncPlaying);
+      // timeupdate (≈4 veces por segundo) es la red de seguridad: si el icono
+      // quedara desfasado por cualquier motivo, vuelve al estado real del audio.
+      audio.addEventListener("timeupdate", () => { paintProgress(); syncPlaying(); });
+      audio.addEventListener("loadedmetadata", paintProgress);
       audio.addEventListener("ended", () => {
         if (trackList.length > 1) select(idx + 1, true);
         else setPlaying(false);
       });
-      audio.addEventListener("timeupdate", paintProgress);
-      audio.addEventListener("loadedmetadata", paintProgress);
       audio.addEventListener("error", () => {
         setPlaying(false);
         if (note) note.textContent = "no se pudo cargar · prueba otra canción";
@@ -703,29 +712,45 @@
       if (bar) bar.style.width = "0%";
       if (timeEl) timeEl.textContent = "0:00 / 0:30";
     }
-    // Estado real del audio. La UI y los botones deciden con esto, nunca con un
-    // booleano aparte que solo cambia cuando llega un evento del navegador.
+    // Estado real del audio. La UI y los botones se pintan desde el elemento
+    // (!paused && !ended) en cada evento y en cada vuelta de la vigilancia.
     function isOn() { return !!(audio && !audio.paused && !audio.ended); }
-    function syncPlaying() { const on = isOn(); if (on !== playing) setPlaying(on); }
+    function syncPlaying() {
+      const on = isOn();
+      // También se repinta si el DOM no coincide (p. ej. cambio externo del botón).
+      if (on !== playing || btn.getAttribute("aria-pressed") !== String(on)) setPlaying(on);
+    }
+    // Vigilancia corta tras cada intento de reproducción: durante ~1,5 s se
+    // relee el estado real del elemento hasta que el navegador lo confirma.
+    function armSync() {
+      clearInterval(armTimer);
+      let left = 12;
+      armTimer = setInterval(() => {
+        syncPlaying();
+        if (--left <= 0) { clearInterval(armTimer); armTimer = 0; }
+      }, 120);
+    }
     function start() {
       const a = audioEl();
       NSAudio.ensure();
       if (!a.getAttribute("src")) a.src = new URL(trackList[idx].src, location.href).href;
       try { Demo.stop(); } catch (e) { /* ignore */ }
-      const p = a.play();
+      let p = null;
+      try { p = a.play(); } catch (e) { /* sin reproducción */ }
       syncPlaying();
+      armSync();
       if (p && p.then) p.then(syncPlaying, (err) => {
         // Si el rechazo no impide que suene (p. ej. AbortError por otra llamada),
         // el icono sigue el estado real; solo vuelve a ▶ si de verdad está en pausa.
         syncPlaying();
         if (a.paused || a.ended) {
-          if (note) note.textContent = (err && err.name === "NotAllowedError") ? idleNote() : "no se pudo reproducir · prueba otra canción";
+          const aborted = err && err.name === "AbortError";
+          if (note && !aborted) note.textContent = (err && err.name === "NotAllowedError") ? idleNote() : "no se pudo reproducir · prueba otra canción";
         }
       });
     }
     function pause() {
-      if (!audio || audio.paused) return;
-      try { audio.pause(); } catch (e) { /* ignore */ }
+      if (audio && !audio.paused) { try { audio.pause(); } catch (e) { /* ignore */ } }
       syncPlaying();
     }
     function toggle() { if (isOn()) pause(); else start(); }
@@ -796,6 +821,7 @@
     } else if (listenBtn) {
       const on = !!(st && st.which === "song");
       listenBtn.setAttribute("aria-pressed", String(on));
+      const glyph = $(".listen-play", listenBtn); if (glyph) glyph.textContent = on ? "❚❚" : "▶";
       const sr = $("small", listenBtn); if (sr) sr.textContent = on ? "sonando · pulsa para parar" : listenIdleLabel();
     }
     abButtons.forEach((btn) => {
