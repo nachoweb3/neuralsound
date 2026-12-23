@@ -4,7 +4,7 @@ Estudio musical con IA: escribe una idea, genera canciones completas y ábrelas 
 
 **Web:** [neuralsound.app](https://neuralsound.app)
 
-![Captura de neuralsound.app](docs/screenshot.png)
+![Captura de neuralsound.app](docs/screenshot.webp)
 
 ## Sobre este repositorio
 
