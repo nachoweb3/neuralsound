@@ -106,7 +106,7 @@ img, svg { display: block; }
   color: var(--text);
 }
 
-.brand-mark { width: 28px; height: 28px; flex: none; }
+.brand-mark { width: 28px; height: 28px; flex: none; display: block; border-radius: 8px; }
 
 .head-nav {
   display: flex;
@@ -1168,7 +1168,7 @@ body {
 .signin-card { border-color: rgba(167, 139, 255, .22); box-shadow: 0 30px 80px -40px rgba(122, 63, 255, .55); }
 .signin-facts li::before { background: var(--neural-hi); box-shadow: 0 0 8px rgba(122, 63, 255, .7); }
 .signin-card .kicker-dot { background: conic-gradient(from 210deg, #7a3fff, #5bc0ff, #a78bff, #7a3fff); box-shadow: 0 0 12px rgba(122, 63, 255, .8); }
-.brand-wave { width: 32px; height: 32px; }
+.brand-eye { width: 32px; height: 32px; }
 
 /* ---------- /entrar/: comprobación del estudio y aviso para abrirlo en el equipo ---------- */
 .signin-actions[hidden], .signin-note[hidden], .studio-check[hidden], .studio-notice[hidden], .studio-steps[hidden] { display: none !important; }

@@ -352,6 +352,239 @@
     if (reducedMQ.matches) still(); else draw(performance.now());
   })();
 
+  // ================================================================ 3b. Sakura de código en el header
+  (function initSakura() {
+    const canvas = $("#sakura-code");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const W = 380, H = 240, TAU = Math.PI * 2;
+    const FONT = 'ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace';
+    const DIGITS = "0101010101010137";
+
+    function rng(seed) {
+      let a = seed >>> 0;
+      return () => {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function petalPath(c, R) {
+      c.beginPath();
+      c.moveTo(0, -R * 0.27);
+      c.bezierCurveTo(-R * 0.22, -R * 0.36, -R * 0.33, -R * 0.6, -R * 0.29, -R * 0.75);
+      c.quadraticCurveTo(-R * 0.18, -R * 0.9, -R * 0.055, -R * 0.88);
+      c.quadraticCurveTo(-R * 0.015, -R * 0.82, 0, -R * 0.7);
+      c.quadraticCurveTo(R * 0.015, -R * 0.82, R * 0.055, -R * 0.88);
+      c.quadraticCurveTo(R * 0.18, -R * 0.9, R * 0.29, -R * 0.75);
+      c.bezierCurveTo(R * 0.33, -R * 0.6, R * 0.22, -R * 0.36, 0, -R * 0.27);
+      c.closePath();
+    }
+
+    // Cada flor: 5 pétalos en forma de corazón con muesca, rellenos de dígitos.
+    function makeFlower(x, y, R, seed, rot, perPetal) {
+      const rand = rng(seed);
+      const petals = [];
+      for (let p = 0; p < 5; p++) {
+        const list = [];
+        let guard = 0;
+        while (list.length < perPetal && guard++ < 6000) {
+          const rr = Math.sqrt(rand()), aa = rand() * TAU;
+          const e = rr * Math.cos(aa), side = rr * Math.sin(aa);
+          const d = R * (0.62 + 0.36 * e);
+          const v = R * 0.31 * side;
+          if (d < 0.3 * R) continue;
+          if (d > 0.7 * R && Math.abs(v) < (d - 0.7 * R) * 1.05) continue;
+          list.push({
+            d, v,
+            ch: DIGITS[(rand() * DIGITS.length) | 0],
+            phase: rand() * TAU,
+            speed: 1.5 + rand() * 2.2
+          });
+        }
+        petals.push(list);
+      }
+      const centre = [];
+      for (let i = 0; i < 6; i++) {
+        centre.push({
+          ang: (i / 6) * TAU + rand() * 0.35,
+          r: R * (0.1 + rand() * 0.06),
+          ch: rand() < 0.7 ? "0" : "1",
+          phase: rand() * TAU,
+          speed: 2 + rand() * 2
+        });
+      }
+      return {
+        x, y, R, rot, petals, centre,
+        phase: rand() * TAU,
+        fx: 1.6 + rand() * 2.2,
+        fy: 1.2 + rand() * 1.8
+      };
+    }
+
+    const flowers = [
+      makeFlower(322, 60, 54, 7, 0.25, 24),
+      makeFlower(246, 146, 44, 19, -0.4, 20),
+      makeFlower(184, 82, 33, 31, 0.6, 16),
+      makeFlower(304, 182, 27, 43, 1.0, 12),
+      makeFlower(120, 154, 21, 57, 0.1, 10)
+    ];
+    const floaters = [];
+    {
+      const rand = rng(91);
+      for (let i = 0; i < 8; i++) {
+        floaters.push({
+          x: 70 + rand() * 300, y: 24 + rand() * 198,
+          ch: rand() < 0.78 ? "0" : "1",
+          phase: rand() * TAU, speed: 0.9 + rand() * 1.6,
+          dx: 4 + rand() * 8, dy: 3 + rand() * 8,
+          size: 7 + rand() * 3.5
+        });
+      }
+    }
+
+    let scalePx = 1, raf = 0, scrolled = false;
+    const start = performance.now();
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const cw = Math.max(2, rect.width), ch = Math.max(2, rect.height || cw * H / W);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const nw = Math.max(2, Math.round(cw * dpr)), nh = Math.max(2, Math.round(ch * dpr));
+      if (nw !== canvas.width || nh !== canvas.height) { canvas.width = nw; canvas.height = nh; }
+      scalePx = nw / W;
+    }
+
+    function paint(t) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(scalePx, 0, 0, scalePx, 0, 0);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // Dígitos sueltos que flotan como pétalos.
+      for (const d of floaters) {
+        const x = d.x + Math.sin(t * 0.21 + d.phase) * d.dx;
+        const y = d.y + Math.cos(t * 0.17 + d.phase * 1.4) * d.dy;
+        const wave = 0.5 + 0.5 * Math.sin(t * d.speed + d.phase);
+        const lit = Math.pow(wave, 3);
+        ctx.font = "600 " + d.size.toFixed(2) + "px " + FONT;
+        ctx.shadowColor = "rgba(255, 80, 155, " + (0.75 * lit).toFixed(3) + ")";
+        ctx.shadowBlur = (2 + 6 * lit) * scalePx;
+        ctx.fillStyle = "rgba(255, " + Math.round(110 + 80 * lit) + ", " + Math.round(165 + 50 * lit) + ", " + (0.12 + 0.7 * lit).toFixed(3) + ")";
+        ctx.fillText(d.ch, x, y);
+      }
+
+      for (const f of flowers) {
+        const fx = f.x + Math.sin(t * 0.42 + f.phase) * f.fx;
+        const fy = f.y + Math.cos(t * 0.36 + f.phase * 1.3) * f.fy;
+        const sway = Math.sin(t * 0.5 + f.phase) * 0.055;
+        const beat = 0.5 + 0.5 * Math.sin(t * 0.8 + f.phase);
+        ctx.save();
+        ctx.translate(fx, fy);
+
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, f.R * 1.25);
+        halo.addColorStop(0, "rgba(255, 86, 156, " + (0.16 + 0.08 * beat).toFixed(3) + ")");
+        halo.addColorStop(0.55, "rgba(255, 69, 145, " + (0.06 + 0.03 * beat).toFixed(3) + ")");
+        halo.addColorStop(1, "rgba(255, 69, 145, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(0, 0, f.R * 1.25, 0, TAU); ctx.fill();
+
+        // Contorno muy tenue del pétalo para que se lea la flor de sakura.
+        ctx.lineJoin = "round";
+        for (let p = 0; p < 5; p++) {
+          ctx.save();
+          ctx.rotate(f.rot + sway + p * TAU / 5);
+          petalPath(ctx, f.R);
+          ctx.fillStyle = "rgba(255, 96, 164, " + (0.03 + 0.025 * beat).toFixed(3) + ")";
+          ctx.fill();
+          ctx.shadowColor = "rgba(255, 72, 150, " + (0.3 + 0.2 * beat).toFixed(3) + ")";
+          ctx.shadowBlur = (2 + 3 * beat) * scalePx;
+          ctx.lineWidth = Math.max(0.7, f.R * 0.018);
+          ctx.strokeStyle = "rgba(255, 136, 188, " + (0.19 + 0.09 * beat).toFixed(3) + ")";
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.font = "600 " + Math.max(6.3, f.R * 0.19).toFixed(2) + "px " + FONT;
+        for (let p = 0; p < 5; p++) {
+          const base = f.rot + sway + p * TAU / 5;
+          const c = Math.cos(base), s = Math.sin(base);
+          const list = f.petals[p];
+          for (let i = 0; i < list.length; i++) {
+            const g = list[i];
+            const px = g.v * c + g.d * s;
+            const py = g.v * s - g.d * c;
+            const pulse = 0.5 + 0.5 * Math.sin(t * g.speed + g.phase + p * 0.6 + Math.sin(t * 0.3 + f.phase) * 0.9);
+            const lit = Math.pow(pulse, 2.1);
+            const alpha = 0.16 + 0.84 * lit;
+            const tip = g.d / f.R;
+            ctx.shadowColor = lit > 0.2 ? "rgba(255, 62, 142, " + (0.06 + 0.62 * lit).toFixed(3) + ")" : "transparent";
+            ctx.shadowBlur = lit > 0.2 ? (1.5 + 6 * lit) * scalePx : 0;
+            ctx.fillStyle = "rgba(255, " + Math.round(55 + 80 * lit + 18 * tip) + ", " + Math.round(128 + 76 * lit + 12 * tip) + ", " + alpha.toFixed(3) + ")";
+            ctx.fillText(g.ch, px, py);
+          }
+        }
+
+        // Estambres: dígitos pequeños que giran y parpadean en el centro.
+        ctx.font = "700 " + Math.max(5.5, f.R * 0.155).toFixed(2) + "px " + FONT;
+        for (const st of f.centre) {
+          const a = st.ang + t * 0.22;
+          const x = Math.cos(a) * st.r, y = Math.sin(a) * st.r;
+          const wave = 0.5 + 0.5 * Math.sin(t * st.speed + st.phase + f.phase);
+          const lit = Math.pow(wave, 1.8);
+          ctx.shadowColor = "rgba(255, 90, 160, " + (0.9 * lit).toFixed(3) + ")";
+          ctx.shadowBlur = (2 + 7 * lit) * scalePx;
+          ctx.fillStyle = "rgba(255, " + Math.round(150 + 80 * lit) + ", " + Math.round(205 + 35 * lit) + ", " + (0.22 + 0.78 * lit).toFixed(3) + ")";
+          ctx.fillText(st.ch, x, y);
+        }
+        ctx.shadowColor = "rgba(255, 190, 225, " + (0.65 + 0.3 * beat).toFixed(3) + ")";
+        ctx.shadowBlur = (4 + 5 * beat) * scalePx;
+        ctx.fillStyle = "rgba(255, 228, 242, " + (0.7 + 0.25 * beat).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(0, 0, Math.max(1.1, f.R * 0.036), 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function draw(now) {
+      raf = 0;
+      if (reducedMQ.matches || document.hidden || scrolled) return;
+      paint((now - start) / 1000);
+      raf = requestAnimationFrame(draw);
+    }
+    function kick() {
+      if (raf || reducedMQ.matches || document.hidden || scrolled) return;
+      resize();
+      raf = requestAnimationFrame(draw);
+    }
+    function still() {
+      cancelAnimationFrame(raf); raf = 0;
+      resize();
+      paint(1.35);
+    }
+    function syncScroll() {
+      const next = window.scrollY > 120;
+      if (next === scrolled) return;
+      scrolled = next;
+      canvas.classList.toggle("is-hidden", scrolled);
+      if (scrolled) { cancelAnimationFrame(raf); raf = 0; }
+      else kick();
+    }
+
+    window.addEventListener("resize", () => { if (reducedMQ.matches || scrolled) still(); else { resize(); kick(); } }, { passive: true });
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    document.addEventListener("visibilitychange", kick);
+    if (reducedMQ.addEventListener) reducedMQ.addEventListener("change", () => { if (reducedMQ.matches) still(); else kick(); });
+
+    syncScroll();
+    resize();
+    if (reducedMQ.matches) still(); else { paint(0.6); kick(); }
+  })();
+
   // ================================================================ 4. La idea → La canción
   // Usa los másters de audio real (config.js → NEURSLSOUND_DEMOS) cuando existen y cargan.
   // Si faltan o fallan, sintetiza en directo con Web Audio como respaldo.
