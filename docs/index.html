@@ -11,9 +11,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/docs/docs.css">
 </head>
@@ -197,9 +195,9 @@
               </table>
             </div>
             <ul class="docs-list">
-              <li>Pago único. Los créditos comprados se añaden cuando Stripe confirma el pago.</li>
+              <li>Pago único. Los créditos comprados se añaden cuando Stripe confirma el pago o, en recargas con USDC o EURC, cuando se verifica el pago en Solana.</li>
               <li>No se retiran al cancelar una suscripción.</li>
-              <li>Las recargas no incluyen licencia comercial ni modelos superiores: solo añaden créditos para V1 Flash.</li>
+              <li>Las recargas no incluyen licencia comercial ni modelos superiores: solo añaden créditos.</li>
             </ul>
 
             <h3>Invita a un amigo</h3>
@@ -215,9 +213,10 @@
             <p class="docs-kicker">04 · Pagos</p>
             <h2 id="h-pagos">Pagas con tarjeta, a través de Stripe.</h2>
             <ul class="docs-list">
-              <li>Los pagos se hacen con tarjeta a través de Stripe, en euros. El IVA se calcula al pagar y los precios son de lanzamiento.</li>
-              <li>Las suscripciones son mensuales: se renuevan cada mes y se pueden cancelar desde el portal de facturación.</li>
+              <li>Los pagos con tarjeta se hacen a través de Stripe, en euros. El IVA se calcula al pagar y los precios son de lanzamiento.</li>
+              <li>Las suscripciones son mensuales: se renuevan cada mes y se pueden cancelar desde el portal de facturación. La cancelación se aplica al final del periodo ya pagado: conservas el plan hasta esa fecha.</li>
               <li>Las recargas son de pago único: los créditos se añaden cuando Stripe confirma el pago.</li>
+              <li>Si el estudio tiene activadas las recargas con criptomonedas, también puedes comprar recargas (no planes) con USDC o EURC en la red Solana, por el mismo importe nominal: 1,99, 5,99 o 12,99 en la moneda elegida. Los créditos se añaden cuando el servidor verifica el pago en la red.</li>
               <li>Los créditos y el plan se activan automáticamente cuando Stripe confirma el pago.</li>
               <li>Los créditos de pago no se retiran al cancelar una suscripción.</li>
             </ul>
@@ -264,13 +263,14 @@
               </details>
               <details>
                 <summary>¿Puedo cancelar mi suscripción?</summary>
-                <p>Sí, desde el portal de facturación. Al cancelar se bloquean los modelos superiores y LoRA, pero conservas los créditos de pago. Las canciones creadas mientras el plan estaba activo siguen cubiertas por la licencia comercial.</p>
+                <p>Sí, desde el portal de facturación. La cancelación se aplica al final del periodo ya pagado: conservas el plan hasta esa fecha. Después se bloquean los modelos superiores y LoRA, pero conservas los créditos de pago. Las canciones creadas mientras el plan estaba activo siguen cubiertas por la licencia comercial.</p>
               </details>
             </div>
             <p class="docs-cta">
               <a class="btn btn-primary" href="/entrar/">Entrar al estudio</a>
               <a class="btn btn-ghost" href="/">← Volver a la web</a>
             </p>
+            <p class="docs-note">¿No encuentras lo que buscas? Escribe a <a href="mailto:money4youbabe@gmail.com">money4youbabe@gmail.com</a>.</p>
           </section>
         </article>
       </div>
