@@ -11,9 +11,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/legal/legal.css">
 </head>
@@ -46,7 +44,7 @@
         <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Legal · NeuralSound</p>
         <h1>Política de privacidad</h1>
         <p class="lede">Qué datos se tratan al usar la web y el estudio, con qué fin y cómo puedes ejercer tus derechos.</p>
-        <p class="legal-meta">Última actualización: 24 de diciembre de 2026</p>
+        <p class="legal-meta">Última actualización: 25 de diciembre de 2026</p>
         <nav class="legal-jump" aria-label="Documentos legales">
           <a href="/legal/aviso-legal/">Aviso legal</a>
           <a href="/legal/privacidad/" aria-current="page">Privacidad</a>
@@ -60,15 +58,16 @@
           <h2 id="h-responsable">Responsable del tratamiento</h2>
           <ul class="legal-list">
             <li><strong>Responsable:</strong> Nacho Dacal (Nacho Web3).</li>
+            <li><strong>NIF:</strong> 54025054D.</li>
+            <li><strong>Domicilio:</strong> Avenida de Guadarrama 23, 28229 Villanueva del Pardillo, Madrid (España).</li>
             <li><strong>Correo de contacto:</strong> <a href="mailto:money4youbabe@gmail.com">money4youbabe@gmail.com</a>.</li>
           </ul>
-          <p class="legal-note">El NIF y el domicilio fiscal del responsable no se publican en esta web. Puedes pedirlos escribiendo a <a href="mailto:money4youbabe@gmail.com">money4youbabe@gmail.com</a>.</p>
         </section>
 
         <section class="legal-sec" id="web" aria-labelledby="h-web">
           <h2 id="h-web">Qué datos trata esta web</h2>
           <p>La web de neuralsound.app es un sitio estático alojado en Vercel. Para entregar las páginas y mantener la seguridad, Vercel trata datos técnicos de la conexión, como la dirección IP, el navegador y la página pedida, como encargado del tratamiento.</p>
-          <p>La web carga tipografías de Google Fonts. Al hacerlo, tu navegador se conecta con servidores de Google y les comunica tu dirección IP. Google es un proveedor externo de esa fuente.</p>
+          <p>Las tipografías de la web se sirven desde este mismo sitio. No se cargan desde servidores de terceros ni comunican tu dirección IP a ningún proveedor de fuentes.</p>
           <p>No usamos herramientas de analítica ni de seguimiento propias, ni cookies publicitarias.</p>
         </section>
 
@@ -76,16 +75,19 @@
           <h2 id="h-navegador">Almacenamiento en tu navegador</h2>
           <ul class="legal-list">
             <li>La web guarda una preferencia de sonido en el almacenamiento local de tu navegador (<code>localStorage</code>, clave <code>ns-sound</code>).</li>
-            <li>El formulario de idea de la portada no envía el texto a ningún servidor. El texto se guarda en el almacenamiento de sesión del navegador (<code>sessionStorage</code>, clave <code>ns-prompt</code>), se borra al cerrar la pestaña y sirve para llevarte a la página de entrada.</li>
+            <li>El formulario de idea de la portada no envía el texto a ningún servidor. El texto se guarda en el almacenamiento de sesión del navegador (<code>sessionStorage</code>, clave <code>ns-prompt</code>) para rellenar el campo si vuelves a la portada en la misma pestaña. Se borra al cerrar la pestaña.</li>
+            <li>Al pasar al estudio, este guarda en el almacenamiento de sesión del navegador la clave de la sesión (<code>elite-pilot-access</code>), el código de amigo pendiente (<code>elite-ref</code>) y el plan elegido (<code>elite-plan</code>). También guarda preferencias del estudio en el almacenamiento local, como el idioma y ajustes de la interfaz.</li>
             <li>La página de entrada comprueba si el estudio responde en tu propio ordenador (<code>127.0.0.1:23765</code>). Esa comprobación no sale de tu equipo.</li>
           </ul>
         </section>
 
         <section class="legal-sec" id="estudio" aria-labelledby="h-estudio">
           <h2 id="h-estudio">Cuenta y datos dentro del estudio</h2>
-          <p>Las cuentas, las canciones, los proyectos y los ajustes se guardan en tu ordenador, dentro del estudio local.</p>
-          <p>Puedes iniciar sesión con Google, Discord o Telegram. En ese caso, el proveedor nos comunica los datos básicos de tu cuenta, como tu correo o tu nombre de usuario, para crear o abrir tu cuenta.</p>
-          <p>Los pagos de créditos y planes se hacen dentro del estudio a través de Stripe. No vemos ni guardamos los datos completos de tu tarjeta: los trata Stripe como proveedor de pagos.</p>
+          <p>Las cuentas, las canciones, los proyectos y los ajustes se guardan en el equipo donde se ejecuta el estudio, en archivos locales.</p>
+          <p>Los datos de tu cuenta (nombre, correo, proveedor de acceso, plan, saldo, historial de movimientos, identificador de cliente de Stripe, pedidos de recarga y registro de aceptación de las condiciones de compra) se guardan en esos archivos locales.</p>
+          <p>Puedes iniciar sesión con Google, Discord o Telegram. En ese caso, el proveedor nos comunica un identificador de tu cuenta, tu correo, tu nombre visible y, si la hay, la URL de tu foto de perfil, para crear o abrir tu cuenta.</p>
+          <p>Los pagos de créditos y planes con tarjeta se hacen dentro del estudio a través de Stripe. Stripe trata los datos de pago y facturación, como el correo, la dirección o el NIF. Nosotros no vemos ni guardamos los datos completos de tu tarjeta. Cuando aceptas el inicio inmediato y el aviso de pérdida del derecho de desistimiento antes de pagar, guardamos esa aceptación con la fecha, el producto y la referencia del pago.</p>
+          <p>Si el estudio tiene activadas las recargas con criptomonedas, puedes pagar recargas de créditos con USDC o EURC en la red Solana. El estudio guarda los datos del pedido (producto, moneda, importe, referencia, estado y firma de la transacción) y consulta la red a través de un nodo RPC de Solana. La transacción y la dirección de la cartera que paga quedan registradas en la cadena pública de Solana.</p>
         </section>
 
         <section class="legal-sec" id="finalidad" aria-labelledby="h-finalidad">
