@@ -197,6 +197,14 @@
           },
           {
             "@type": "Question",
+            "name": "¿Qué necesita mi equipo para usar NeuralSound?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NeuralSound es un estudio local para Windows, no una web. Necesitas Windows 10 u 11 de 64 bits, una tarjeta gráfica NVIDIA con al menos 3 GiB de VRAM libre (probado con una GeForce RTX 3050 de 6 GB), unos 13 GB de disco libre para los modelos de IA y conexión a Internet en la primera instalación. No hace falta instalar Rust ni Python. Todavía no hay versión en Internet ni descarga pública del instalador; si ya tienes el estudio instalado en tu PC, ábrelo desde la página de entrada."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "¿Qué incluye la cuenta gratuita?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -289,7 +297,7 @@
         <a href="#playground">Playground</a>
         <a href="#precios">Precios</a>
         <a href="#preguntas">Preguntas</a>
-        <a href="/docs/">Docs</a>
+        <a href="/docs/">Ayuda</a>
       </nav>
       <div class="head-tools">
         <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Activar sonido de interfaz">
@@ -642,6 +650,40 @@
       </div>
     </section>
 
+    <!-- Requisitos -->
+    <section class="section" id="requisitos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Requisitos</p>
+          <h2>NeuralSound funciona en tu PC, no en la nube.</h2>
+          <p class="section-lede">El estudio es una aplicación local para Windows: las canciones se generan en tu ordenador con tu tarjeta gráfica. Esta web muestra el producto, las demos y abre el estudio cuando ya está encendido en tu equipo. Todavía no hay versión en Internet.</p>
+        </div>
+        <div class="needs">
+          <article class="need">
+            <p class="need-kicker">Sistema</p>
+            <h3>Windows 10 u 11</h3>
+            <p>De 64 bits (x64).</p>
+          </article>
+          <article class="need">
+            <p class="need-kicker">Tarjeta gráfica</p>
+            <h3>GPU NVIDIA</h3>
+            <p>Con al menos 3 GiB de VRAM libre. Probado con una GeForce RTX 3050 de 6 GB.</p>
+          </article>
+          <article class="need">
+            <p class="need-kicker">Disco</p>
+            <h3>Unos 13 GB libres</h3>
+            <p>Para los modelos de IA, más espacio para el entorno, tus canciones y las pistas separadas.</p>
+          </article>
+          <article class="need">
+            <p class="need-kicker">Instalación</p>
+            <h3>Internet la primera vez</h3>
+            <p>La primera instalación descarga el entorno y los modelos. No hace falta instalar Rust ni Python.</p>
+          </article>
+        </div>
+        <p class="needs-note">Todavía no hay descarga pública del estudio para Windows. Mientras tanto puedes <a href="#inicio">escuchar canciones reales</a>, <a href="#video">ver el tráiler</a> y <a href="#playground">probar la demo de Ritmos</a>. Si ya lo tienes instalado, <a href="/entrar/">entra al estudio</a>.</p>
+      </div>
+    </section>
+
     <!-- Precios -->
     <section class="section" id="precios">
       <div class="wrap">
@@ -652,6 +694,7 @@
         </div>
 
         <p class="launch-note"><span aria-hidden="true">●</span> Pago seguro con Stripe. Precios de lanzamiento en euros; el IVA se calcula al pagar. Los créditos y el plan se activan cuando Stripe confirma el pago.</p>
+        <p class="packs-note">El estudio se instala en tu PC con Windows: consulta los <a href="#requisitos">requisitos del equipo</a>.</p>
 
         <div class="plans">
           <article class="plan plan-free">
@@ -762,6 +805,10 @@
             <p>No. Puedes ver la web entera, el vídeo y la demo de la caja de ritmos sin iniciar sesión. Para usar el estudio y crear canciones con IA, usar créditos o contratar un plan, tienes que iniciar sesión o crear una cuenta. También puedes entrar en el estudio sin cuenta para mirar la interfaz y el DAW: al generar, el estudio te pide entrar.</p>
           </details>
           <details>
+            <summary>¿Qué necesita mi equipo para usar NeuralSound?</summary>
+            <p>NeuralSound es un estudio local para Windows, no una web. Necesitas Windows 10 u 11 de 64 bits, una tarjeta gráfica NVIDIA con al menos 3 GiB de VRAM libre (probado con una GeForce RTX 3050 de 6 GB), unos 13 GB de disco libre para los modelos de IA y conexión a Internet en la primera instalación. No hace falta instalar Rust ni Python. Todavía no hay versión en Internet ni descarga pública del instalador; si ya tienes el estudio instalado en tu PC, ábrelo desde la página de entrada.</p>
+          </details>
+          <details>
             <summary>¿Qué incluye la cuenta gratuita?</summary>
             <p>100 créditos cada 24 horas, que equivalen a 10 canciones V1 Flash al día. Los créditos gratuitos se reclaman una vez al día y no se acumulan. El plan Free es solo para uso personal: no incluye licencia comercial, modelos superiores ni LoRA. El DAW, la reproducción y las exportaciones no consumen créditos.</p>
           </details>
@@ -815,12 +862,21 @@
         <a href="#video">Vídeo</a>
         <a href="#estudio">El estudio</a>
         <a href="#como">Cómo funciona</a>
+        <a href="#requisitos">Requisitos</a>
         <a href="#precios">Precios</a>
         <a href="#preguntas">Preguntas</a>
-        <a href="/docs/">Docs</a>
+        <a href="/docs/">Ayuda</a>
         <a href="/entrar/">Iniciar sesión</a>
       </nav>
-      <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+      <div class="foot-bottom">
+        <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+        <nav class="foot-legal" aria-label="Información legal">
+          <a href="/legal/aviso-legal/">Aviso legal</a>
+          <a href="/legal/privacidad/">Privacidad</a>
+          <a href="/legal/terminos/">Términos</a>
+          <a href="/legal/licencia-comercial/">Licencia comercial</a>
+        </nav>
+      </div>
     </div>
   </footer>
 

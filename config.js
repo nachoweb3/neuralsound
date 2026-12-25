@@ -1,6 +1,6 @@
-// Address of the NeuralSound studio: the app served by the NeuralSound server.
-// In the local edition it runs on this address (start-elite-sound.ps1).
-// Change this single line when the studio is published at another address.
+// Address of the NeuralSound studio: a local app for Windows that runs on the
+// visitor's own PC and listens on 127.0.0.1:23765. The public site only links
+// to it. Change this single line if the studio is ever served from the Internet.
 window.NEURSLSOUND_STUDIO = "http://127.0.0.1:23765/";
 
 // Demos de audio del hero y del comparador «La idea → La canción».

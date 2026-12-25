@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Docs · NeuralSound</title>
-  <meta name="description" content="Documentación de NeuralSound: cómo usar el estudio paso a paso, créditos y planes, mapa de documentos del proyecto, estructura de carpetas y publicación de la web.">
+  <title>Ayuda · NeuralSound</title>
+  <meta name="description" content="Ayuda de NeuralSound: cómo empezar, créditos y planes, pagos, licencia comercial y problemas frecuentes.">
   <link rel="canonical" href="https://neuralsound.app/docs/">
   <meta name="theme-color" content="#06060b">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -32,7 +32,7 @@
         <a href="/#playground">Playground</a>
         <a href="/#precios">Precios</a>
         <a href="/#preguntas">Preguntas</a>
-        <a href="/docs/" aria-current="page">Docs</a>
+        <a href="/docs/" aria-current="page">Ayuda</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn-small btn-ghost" href="/entrar/">Iniciar sesión</a>
@@ -44,16 +44,15 @@
   <main id="contenido" class="docs-page">
     <div class="wrap">
       <header class="docs-head">
-        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Documentación · NeuralSound</p>
-        <h1>Docs</h1>
-        <p class="lede">Cómo usar NeuralSound, cuánto cuesta cada canción y dónde está documentada cada parte del proyecto. Todo en una página.</p>
-        <nav class="docs-jump" aria-label="Secciones de la documentación">
-          <a href="#que-es">Qué es</a>
-          <a href="#usar">Cómo usarlo</a>
-          <a href="#creditos">Créditos y planes</a>
-          <a href="#documentacion">Documentación</a>
-          <a href="#estructura">Estructura</a>
-          <a href="#web">Web y publicación</a>
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Ayuda · NeuralSound</p>
+        <h1>Ayuda</h1>
+        <p class="lede">Cómo empezar con NeuralSound, cómo funcionan los créditos y los planes, cómo se paga, qué cubre la licencia comercial y qué hacer si algo no funciona.</p>
+        <nav class="docs-jump" aria-label="Secciones de la ayuda">
+          <a href="#empezar">Empezar</a>
+          <a href="#creditos">Créditos</a>
+          <a href="#planes">Planes y recargas</a>
+          <a href="#pagos">Pagos</a>
+          <a href="#licencia">Licencia</a>
           <a href="#ayuda">Problemas frecuentes</a>
         </nav>
       </header>
@@ -62,40 +61,45 @@
         <aside class="docs-toc" aria-label="Índice de la página">
           <p class="docs-toc-title">En esta página</p>
           <nav>
-            <a href="#que-es">Qué es NeuralSound</a>
-            <a href="#usar">Cómo usar el estudio</a>
-            <a href="#creditos">Créditos y planes</a>
-            <a href="#documentacion">Documentación del proyecto</a>
-            <a href="#estructura">Estructura de carpetas</a>
-            <a href="#web">Web y publicación</a>
+            <a href="#empezar">Cómo empezar</a>
+            <a href="#creditos">Créditos</a>
+            <a href="#planes">Planes y recargas</a>
+            <a href="#pagos">Pagos</a>
+            <a href="#licencia">Licencia comercial</a>
             <a href="#ayuda">Problemas frecuentes</a>
           </nav>
         </aside>
 
         <article class="docs-body">
-          <section class="docs-sec" id="que-es" aria-labelledby="h-que-es">
-            <p class="docs-kicker">01 · Qué es</p>
-            <h2 id="h-que-es">Un estudio musical con IA, de la idea al máster.</h2>
+          <section class="docs-sec" id="empezar" aria-labelledby="h-empezar">
+            <p class="docs-kicker">01 · Empezar</p>
+            <h2 id="h-empezar">Cómo empezar, de la idea a la canción.</h2>
             <p>NeuralSound convierte una idea en una canción completa: escribe una descripción —y la letra, si ya la tienes— y el compositor crea voz, instrumentos, arreglos y mezcla. Después abres la canción en un DAW multipista, cambias lo que quieras y la exportas en WAV, FLAC o MP3.</p>
-            <p>El proyecto tiene dos mitades. La <strong>web pública</strong> (neuralsound.app) presenta el producto, el tráiler y las demos. El <strong>estudio</strong> —compositor, biblioteca, DAW, Ritmos, mezclador…— es una aplicación que se ejecuta en tu equipo y se abre en <code>http://127.0.0.1:23765/</code>; la web solo lo enlaza.</p>
+            <p>La web pública (neuralsound.app) presenta el producto, el tráiler y las demos. El <strong>estudio</strong> —compositor, biblioteca, DAW, Ritmos, mezclador…— es una aplicación local para Windows que se ejecuta en tu equipo y se abre en el navegador en <code>http://127.0.0.1:23765/</code>. No hay versión en Internet: la web solo abre el estudio cuando ya está encendido en tu PC.</p>
             <dl class="docs-cards">
-              <div><dt>Web pública</dt><dd>neuralsound.app · portada, tráiler, demo y Docs</dd></div>
-              <div><dt>Estudio local</dt><dd><code>127.0.0.1:23765</code> · se abre con <code>start-elite-sound.cmd</code></dd></div>
+              <div><dt>Web pública</dt><dd>neuralsound.app · portada, tráiler, demo y Ayuda</dd></div>
+              <div><dt>Estudio</dt><dd>Aplicación para Windows · se abre en tu PC</dd></div>
               <div><dt>Prueba gratis</dt><dd>100 créditos cada 24 h = 10 canciones V1 Flash al día</dd></div>
             </dl>
-          </section>
 
-          <section class="docs-sec" id="usar" aria-labelledby="h-usar">
-            <p class="docs-kicker">02 · Uso</p>
-            <h2 id="h-usar">Cómo usar el estudio en seis pasos.</h2>
+            <h3>Qué necesita tu PC</h3>
+            <ul class="docs-list">
+              <li><strong>Windows 10 u 11 de 64 bits (x64).</strong></li>
+              <li><strong>Tarjeta gráfica NVIDIA</strong> con al menos 3 GiB de VRAM libre. Probado con una GeForce RTX 3050 de 6 GB.</li>
+              <li><strong>Unos 13 GB de disco libre</strong> para los modelos de IA, más espacio para el entorno, tus canciones y las pistas separadas.</li>
+              <li><strong>Internet en la primera instalación</strong> para descargar el entorno y los modelos. No hace falta instalar Rust ni Python.</li>
+            </ul>
+            <p class="docs-note">Todavía no hay descarga pública del instalador para Windows. Si ya tienes el estudio instalado en tu PC, ábrelo y entra desde la <a href="/entrar/">página de entrada</a>.</p>
+
+            <h3>En seis pasos</h3>
             <ol class="docs-steps">
               <li>
-                <h3>Abre el estudio en tu equipo</h3>
-                <p>En la carpeta de NeuralSound, haz doble clic en <code>start-elite-sound.cmd</code> o en <code>Abrir-Estudio-Comercial.cmd</code>. Se abre una ventana y el estudio arranca; la primera vez puede tardar unos minutos. Cuando esté listo, atiende en <code>http://127.0.0.1:23765/</code>.</p>
+                <h3>Abre el estudio en tu PC</h3>
+                <p>Si ya lo tienes instalado, ábrelo en tu ordenador y entra desde <a href="/entrar/">/entrar/</a>: la página comprueba si responde y te lleva a él. En Chrome puede pedirte permiso de acceso a la red local; acéptalo.</p>
               </li>
               <li>
                 <h3>Entra o crea tu cuenta</h3>
-                <p>Pulsa «Iniciar sesión» en la web: la página <a href="/entrar/">/entrar/</a> comprueba si el estudio responde y te lleva a él. Dentro puedes crear una cuenta local en la pestaña «Mi cuenta» o entrar con Google, Discord o Telegram. Con «Entrar sin iniciar sesión» puedes mirar la interfaz, la biblioteca y el DAW; para generar canciones con IA, usar créditos o planes, el estudio pide iniciar sesión.</p>
+                <p>Dentro del estudio puedes crear una cuenta local en la pestaña «Mi cuenta» o entrar con Google, Discord o Telegram. Con «Entrar sin iniciar sesión» puedes mirar la interfaz, la biblioteca y el DAW; para generar canciones con IA, usar créditos o contratar un plan, el estudio pide iniciar sesión.</p>
               </li>
               <li>
                 <h3>Compón tu canción</h3>
@@ -129,7 +133,7 @@
                   <tr><th scope="row">Ritmos</th><td>Caja de ritmos con 128 cristales: estilos, swing, variación, secuencia y exportación a WAV.</td></tr>
                   <tr><th scope="row">Instrumentos</th><td>808, pads y sampler: toca cada instrumento y escribe melodías en el piano roll.</td></tr>
                   <tr><th scope="row">Comunidad</th><td>Publica tu perfil y tus pistas terminadas en el tablón local.</td></tr>
-                  <tr><th scope="row">Créditos y Mi cuenta</th><td>Edita tu perfil, reclama la recarga diaria, consulta tu saldo e historial, compra planes y recargas con Stripe y canjea o comparte códigos de amigo.</td></tr>
+                  <tr><th scope="row">Créditos y Mi cuenta</th><td>Edita tu perfil, reclama la recarga diaria, consulta tu saldo e historial, compra planes y recargas y canjea o comparte códigos de amigo.</td></tr>
                   <tr><th scope="row">Ajustes y Efectos</th><td>Idioma, tema, rendimiento y efectos del estudio.</td></tr>
                 </tbody>
               </table>
@@ -137,9 +141,9 @@
           </section>
 
           <section class="docs-sec" id="creditos" aria-labelledby="h-creditos">
-            <p class="docs-kicker">03 · Créditos y planes</p>
-            <h2 id="h-creditos">Gratis cada día. Más créditos si los necesitas.</h2>
-            <p>Todos los planes incluyen el estudio completo y <strong>100 créditos gratis cada 24 horas</strong>. Ese cupo equivale a 10 canciones V1 Flash al día, se reclama una vez al día y no se acumula.</p>
+            <p class="docs-kicker">02 · Créditos</p>
+            <h2 id="h-creditos">Gratis cada día. Tú decides cuándo gastar.</h2>
+            <p>Todos los planes incluyen el estudio completo y <strong>100 créditos gratis cada 24 horas</strong>. Ese cupo equivale a 10 canciones V1 Flash al día, se reclama una vez al día y no se acumula. El plan Free es solo para uso personal: no incluye licencia comercial, modelos superiores ni LoRA.</p>
 
             <h3>Coste por canción</h3>
             <div class="model-table-wrap">
@@ -154,6 +158,19 @@
               </table>
             </div>
 
+            <ul class="docs-list">
+              <li>La reserva de créditos se devuelve si la generación falla o si cancelas antes de que haya audio.</li>
+              <li>Regenerar desde un punto crea otra versión y cuesta lo mismo que la canción.</li>
+              <li>Reproducir, exportar, el DAW manual y los patrones MIDI no consumen créditos.</li>
+              <li>Los adaptadores LoRA no consumen créditos extra.</li>
+            </ul>
+          </section>
+
+          <section class="docs-sec" id="planes" aria-labelledby="h-planes">
+            <p class="docs-kicker">03 · Planes y recargas</p>
+            <h2 id="h-planes">Gratis para empezar. Más cuando lo necesites.</h2>
+            <p>Todos los planes incluyen el DAW completo y 100 créditos gratuitos cada 24 horas. Los planes Creator, Pro y Studio añaden la licencia comercial, los modelos de IA superiores y LoRA. Las recargas de créditos no incluyen licencia comercial ni modelos superiores: solo añaden créditos.</p>
+
             <h3>Planes</h3>
             <div class="model-table-wrap">
               <table class="model-table docs-stack">
@@ -166,6 +183,7 @@
                 </tbody>
               </table>
             </div>
+            <p>Los créditos de pago no se retiran si cancelas la suscripción, y los 100 créditos gratuitos de cada 24 horas siguen disponibles para todos los planes. Equivalencias: 500 créditos Creator son 50 canciones V1 Flash, 25 con ACE-Step 1.0, 20 con ACE-Step 1.5 o 16 con YuE2; 1.500 créditos Pro son 150, 75, 60 o 50 canciones; 4.000 créditos Studio son 400, 200, 160 o 133 canciones.</p>
 
             <h3>Recargas sin suscripción</h3>
             <div class="model-table-wrap">
@@ -178,11 +196,10 @@
                 </tbody>
               </table>
             </div>
-
             <ul class="docs-list">
-              <li>La reserva de créditos se devuelve si la generación falla o si cancelas antes de que haya audio. Regenerar desde un punto crea otra versión y cuesta lo mismo que la canción.</li>
-              <li>Los créditos de pago no se retiran al cancelar una suscripción. Las recargas no incluyen licencia comercial ni modelos superiores: solo añaden créditos.</li>
-              <li>La licencia comercial solo va con Creator, Pro o Studio activos. Las canciones creadas mientras el plan estaba activo siguen cubiertas después de cancelar. La partitura automática (SheetSage2) usa un modelo con licencia no comercial y queda fuera de la licencia comercial.</li>
+              <li>Pago único. Los créditos comprados se añaden cuando Stripe confirma el pago.</li>
+              <li>No se retiran al cancelar una suscripción.</li>
+              <li>Las recargas no incluyen licencia comercial ni modelos superiores: solo añaden créditos para V1 Flash.</li>
             </ul>
 
             <h3>Invita a un amigo</h3>
@@ -192,110 +209,66 @@
               <li>Los créditos de referido son créditos extra: no caducan con la recarga diaria ni se retiran al cancelar un plan.</li>
               <li>El límite es de 20 amigos con recompensa por cuenta. Tu amigo conserva sus 50 créditos aunque se alcance el límite.</li>
             </ul>
-            <p class="docs-note">Los pagos se hacen con Stripe: suscripciones mensuales y recargas de pago único. Los precios son de lanzamiento, en euros; el IVA se calcula al pagar. Los créditos y el plan se activan cuando Stripe confirma el pago. Si el servidor no tiene las claves de Stripe, el estudio muestra «Pendiente».</p>
           </section>
 
-          <section class="docs-sec" id="documentacion" aria-labelledby="h-documentacion">
-            <p class="docs-kicker">04 · Documentación</p>
-            <h2 id="h-documentacion">Dónde está documentado cada tema.</h2>
-            <p>La documentación técnica vive en la carpeta del proyecto: los archivos de la raíz, la carpeta <code>docs/</code> y <code>website/README.md</code>. Esta tabla dice qué cubre cada documento.</p>
-            <div class="model-table-wrap">
-              <table class="model-table docs-doc-table">
-                <thead><tr><th scope="col">Documento</th><th scope="col">Qué cubre</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row"><code>README.md</code></th><td>Qué es el proyecto, instalación en Windows, estructura y lista de guías.</td></tr>
-                  <tr><th scope="row"><code>docs/INSTALL.md</code></th><td>Hardware, backends, precisión, modelos y compilación desde el código fuente.</td></tr>
-                  <tr><th scope="row"><code>docs/WINDOWS.md</code></th><td>Instalación desde la release, inicio del servicio y separación de stems paso a paso.</td></tr>
-                  <tr><th scope="row"><code>docs/APP.md</code></th><td>La app web: interfaz, biblioteca, ajustes y flujo completo.</td></tr>
-                  <tr><th scope="row"><code>docs/DAW.md</code></th><td>DAW multipista: pistas, piano roll, plugins, automatización, grabación y exportación.</td></tr>
-                  <tr><th scope="row"><code>docs/CLI.md</code></th><td>Todos los comandos de <code>acemusic</code> y sus opciones.</td></tr>
-                  <tr><th scope="row"><code>docs/API.md</code></th><td>API HTTP: endpoints, ejemplos y códigos de error.</td></tr>
-                  <tr><th scope="row"><code>docs/HOW_IT_WORKS.md</code></th><td>Cómo funciona por dentro: modelo de lenguaje, DiT, decoder y streaming.</td></tr>
-                  <tr><th scope="row"><code>docs/PROMPTING.md</code></th><td>Cómo escribir descripciones para obtener mejores canciones.</td></tr>
-                  <tr><th scope="row"><code>docs/COVER.md</code></th><td>Covers y partituras en notación ABC.</td></tr>
-                  <tr><th scope="row"><code>docs/SEPARATION.md</code></th><td>Separador de stems: uso, motores, modelos y API.</td></tr>
-                  <tr><th scope="row"><code>docs/DEVELOPMENT.md</code></th><td>Carpetas, pruebas e interfaces internas.</td></tr>
-                  <tr><th scope="row"><code>docs/desktop.md</code></th><td>El cliente de escritorio.</td></tr>
-                  <tr><th scope="row"><code>docs/ACKNOWLEDGEMENTS.md</code></th><td>Trabajo y componentes de terceros.</td></tr>
-                  <tr><th scope="row"><code>COMMERCIAL.md</code></th><td>Edición privada: cuentas, créditos, planes, Stripe, referidos, bancos acústicos y web pública.</td></tr>
-                  <tr><th scope="row"><code>scripts/stripe_setup.py</code></th><td>Crea en Stripe los productos, precios, webhook y portal, y escribe las variables de entorno.</td></tr>
-                  <tr><th scope="row"><code>website/README.md</code></th><td>Publicación de la web en Vercel.</td></tr>
-                  <tr><th scope="row"><code>neuralsound-film/</code></th><td>Tráiler de 60 s, corte vertical 9:16 y sus guiones: <code>render_film.py</code>, <code>render_vertical.py</code>, <code>make_score.py</code> y <code>mix_audio.py</code>.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="docs-sec" id="estructura" aria-labelledby="h-estructura">
-            <p class="docs-kicker">05 · Estructura</p>
-            <h2 id="h-estructura">Qué hay en cada carpeta.</h2>
-            <div class="model-table-wrap">
-              <table class="model-table docs-doc-table">
-                <thead><tr><th scope="col">Carpeta</th><th scope="col">Contenido</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row"><code>src/crates/acemusic/</code></th><td>Programa <code>acemusic</code>: línea de comandos, servicio HTTP, cola, biblioteca y separador.</td></tr>
-                  <tr><th scope="row"><code>src/separation/</code></th><td>Motor de separación de stems (Demucs) aislado y su protocolo de eventos.</td></tr>
-                  <tr><th scope="row"><code>src/web/</code></th><td>Interfaz del estudio: HTML, CSS, JavaScript, idiomas y paneles.</td></tr>
-                  <tr><th scope="row"><code>acemusic/</code></th><td>Motor Python de generación: modelo de lenguaje, DiT, decoder y utilidades.</td></tr>
-                  <tr><th scope="row"><code>src/desktop/</code></th><td>Programa de escritorio (Tauri 2).</td></tr>
-                  <tr><th scope="row"><code>banks/</code></th><td>Bancos de instrumentos acústicos: muestras CC0 de Meta Open Sound (piano, guitarra de acero y guitarra de nailon).</td></tr>
-                  <tr><th scope="row"><code>website/</code></th><td>Web pública estática: portada, <code>/entrar/</code>, <code>/docs/</code>, estilos, scripts, vídeos y canciones de la demo.</td></tr>
-                  <tr><th scope="row"><code>neuralsound-film/</code></th><td>Tráiler de 60 s, banda sonora, póster y corte vertical de ~30 s para redes.</td></tr>
-                  <tr><th scope="row"><code>scripts/</code></th><td>Utilidades: recursos de marca y canciones del reproductor del hero.</td></tr>
-                  <tr><th scope="row"><code>docs/</code> · <code>skills/</code></th><td>Guías técnicas y skill para manejar <code>acemusic</code> con agentes.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="docs-sec" id="web" aria-labelledby="h-web">
-            <p class="docs-kicker">06 · Web y publicación</p>
-            <h2 id="h-web">Cómo se publica neuralsound.app.</h2>
-            <p>La web son archivos estáticos (HTML, CSS y JavaScript) en <code>website/</code>. El repositorio está conectado al proyecto <code>neuralsound</code> de Vercel: cada push a la rama <code>main</code> publica en producción, y también se puede publicar a mano con <code>vercel deploy --prod --yes</code> desde <code>website/</code>. Los dominios <code>neuralsound.app</code> y <code>www.neuralsound.app</code> apuntan a Vercel.</p>
-            <p>Páginas: portada (<code>/</code>), iniciar sesión (<code>/entrar/</code>) y Docs (<code>/docs/</code>).</p>
-
-            <h3>Ajustes de la web (<code>website/config.js</code>)</h3>
+          <section class="docs-sec" id="pagos" aria-labelledby="h-pagos">
+            <p class="docs-kicker">04 · Pagos</p>
+            <h2 id="h-pagos">Pagas con tarjeta, a través de Stripe.</h2>
             <ul class="docs-list">
-              <li><code>NEURSLSOUND_STUDIO</code>: dirección del estudio que abren los botones de sesión. Por defecto <code>http://127.0.0.1:23765/</code>.</li>
-              <li><code>NEURSLSOUND_DEMOS</code>: audios del comparador «La idea → La canción». Si faltan, la web sintetiza el sonido en directo.</li>
-              <li><code>NEURSLSOUND_TRACKS</code>: las 6 canciones reales del reproductor del hero (título, estilo, idioma, audio y portada).</li>
+              <li>Los pagos se hacen con tarjeta a través de Stripe, en euros. El IVA se calcula al pagar y los precios son de lanzamiento.</li>
+              <li>Las suscripciones son mensuales: se renuevan cada mes y se pueden cancelar desde el portal de facturación.</li>
+              <li>Las recargas son de pago único: los créditos se añaden cuando Stripe confirma el pago.</li>
+              <li>Los créditos y el plan se activan automáticamente cuando Stripe confirma el pago.</li>
+              <li>Los créditos de pago no se retiran al cancelar una suscripción.</li>
             </ul>
+            <p class="docs-note">Las suscripciones y las recargas se compran dentro del estudio, en la pestaña «Créditos», después de iniciar sesión. La web solo muestra los precios y te lleva a la <a href="/entrar/">página de entrada</a>.</p>
+          </section>
 
-            <h3>Vídeo y redes</h3>
-            <p>El tráiler de 60 s se genera en <code>neuralsound-film/</code> y se sirve desde <code>website/video/</code> (<code>neuralsound-film.mp4</code> en 720p, <code>neuralsound-film-1080p60.mp4</code> para descargar, póster y subtítulos <code>.vtt</code> en español). El corte vertical 9:16 de unos 30 s para Reels, TikTok y Shorts se genera con el mismo proyecto.</p>
-            <pre><code>cd neuralsound-film
-python scripts/render_film.py --web   # tráiler de 60 s (1080p60), versión web y póster
-python scripts/render_vertical.py     # corte vertical 9:16 (~30 s) con subtítulos</code></pre>
-            <p class="docs-note">El tráiler usa la música nueva de estilo «Sirens» (68 BPM) y la locución en inglés con subtítulos en español; los guiones y la mezcla están en <code>neuralsound-film/scripts/</code>.</p>
+          <section class="docs-sec" id="licencia" aria-labelledby="h-licencia">
+            <p class="docs-kicker">05 · Licencia comercial</p>
+            <h2 id="h-licencia">Qué puedes publicar con cada plan.</h2>
+            <p>Solo los planes Creator, Pro y Studio incluyen la licencia comercial, mientras el plan esté activo. Te permite usar con fines comerciales las canciones que crees con NeuralSound durante ese tiempo.</p>
+            <ul class="docs-list">
+              <li>El plan Free es solo para uso personal y no incluye licencia comercial.</li>
+              <li>Las recargas de créditos no incluyen licencia comercial ni modelos superiores.</li>
+              <li>Las canciones creadas mientras el plan estaba activo siguen cubiertas después de cancelar.</li>
+              <li>Las canciones nuevas para uso comercial necesitan un plan activo.</li>
+              <li>La partitura automática (SheetSage2) usa un modelo con licencia no comercial y queda fuera de la licencia comercial.</li>
+            </ul>
+            <p>Puedes leer la <a href="/legal/licencia-comercial/">licencia comercial completa</a> y los <a href="/legal/terminos/">términos y condiciones</a>.</p>
           </section>
 
           <section class="docs-sec" id="ayuda" aria-labelledby="h-ayuda">
-            <p class="docs-kicker">07 · Ayuda</p>
+            <p class="docs-kicker">06 · Problemas frecuentes</p>
             <h2 id="h-ayuda">Problemas frecuentes.</h2>
             <div class="faq docs-faq">
               <details open>
                 <summary>«Iniciar sesión» no abre el estudio</summary>
-                <p>El estudio se ejecuta en tu ordenador, no en Internet. Abre la carpeta de NeuralSound y haz doble clic en <code>start-elite-sound.cmd</code> (o en <code>Abrir-Estudio-Comercial.cmd</code>). La primera vez tarda unos minutos. Cuando arranque, pulsa «Comprobar de nuevo» en <a href="/entrar/">/entrar/</a>. En Chrome, acepta el permiso de red local si aparece.</p>
+                <p>El estudio se ejecuta en tu ordenador, no en Internet. Si ya lo tienes instalado, ábrelo en tu PC y pulsa «Comprobar de nuevo» en <a href="/entrar/">/entrar/</a>. En Chrome, acepta el permiso de red local si aparece. Todavía no hay descarga pública para Windows.</p>
               </details>
               <details>
-                <summary>El puerto 23765 está ocupado</summary>
-                <p>Ya hay otra edición del estudio abierta. Detenla antes de abrir la edición comercial y no uses dos motores con la misma carpeta de canciones.</p>
-              </details>
-              <details>
-                <summary>El modelo falla al cargar o va lento</summary>
-                <p>El modelo necesita unos 3 GiB de memoria de GPU (VRAM) libre. Cierra aplicaciones que usen la GPU (juegos, OBS, navegadores con muchas pestañas…) y reinicia el servicio con <code>acemusic service stop</code> y <code>acemusic service start</code>. Comprueba con <code>acemusic ps --json</code> que aparece <code>"readiness": "ready"</code>.</p>
+                <summary>¿Qué necesita mi equipo para usar NeuralSound?</summary>
+                <p>Windows 10 u 11 de 64 bits, una tarjeta gráfica NVIDIA con al menos 3 GiB de VRAM libre (probado con una GeForce RTX 3050 de 6 GB), unos 13 GB de disco libre para los modelos de IA y conexión a Internet en la primera instalación. No hace falta instalar Rust ni Python.</p>
               </details>
               <details>
                 <summary>¿Necesito cuenta para ver la web?</summary>
                 <p>No. La web entera, el vídeo y las demos se ven sin cuenta. Para generar canciones con IA, usar créditos o contratar un plan, sí: puedes entrar como invitado para mirar la interfaz y el DAW, y el estudio te pide entrar al generar.</p>
               </details>
               <details>
+                <summary>El modelo va lento o no carga</summary>
+                <p>El modelo necesita unos 3 GiB de memoria de la tarjeta gráfica (VRAM) libre. Cierra aplicaciones que usen la GPU (juegos, OBS, navegadores con muchas pestañas…), cierra el estudio y ábrelo otra vez. Si sigue fallando, reinicia el PC y vuelve a intentarlo.</p>
+              </details>
+              <details>
                 <summary>¿Puedo descargar mis canciones?</summary>
                 <p>Sí. Puedes exportar pistas y proyectos en WAV, FLAC o MP3. Una vez descargadas a tu equipo, son tuyas.</p>
               </details>
+              <details>
+                <summary>¿Puedo cancelar mi suscripción?</summary>
+                <p>Sí, desde el portal de facturación. Al cancelar se bloquean los modelos superiores y LoRA, pero conservas los créditos de pago. Las canciones creadas mientras el plan estaba activo siguen cubiertas por la licencia comercial.</p>
+              </details>
             </div>
             <p class="docs-cta">
-              <a class="btn btn-primary" href="/entrar/">Abrir el estudio</a>
+              <a class="btn btn-primary" href="/entrar/">Entrar al estudio</a>
               <a class="btn btn-ghost" href="/">← Volver a la web</a>
             </p>
           </section>
@@ -306,7 +279,15 @@ python scripts/render_vertical.py     # corte vertical 9:16 (~30 s) con subtítu
 
   <footer class="site-foot">
     <div class="wrap foot-in">
-      <p class="foot-copy">© 2026 NeuralSound · neuralsound.app · <a href="/docs/">Docs</a> · <a href="/entrar/">Iniciar sesión</a></p>
+      <div class="foot-bottom">
+        <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+        <nav class="foot-legal" aria-label="Información legal">
+          <a href="/legal/aviso-legal/">Aviso legal</a>
+          <a href="/legal/privacidad/">Privacidad</a>
+          <a href="/legal/terminos/">Términos</a>
+          <a href="/legal/licencia-comercial/">Licencia comercial</a>
+        </nav>
+      </div>
     </div>
   </footer>
 

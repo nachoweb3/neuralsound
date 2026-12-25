@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Iniciar sesión · NeuralSound</title>
-  <meta name="description" content="Inicia sesión en NeuralSound para usar el estudio. La web se puede ver sin cuenta.">
+  <title>Entrar al estudio · NeuralSound</title>
+  <meta name="description" content="NeuralSound es un estudio local para Windows: consulta qué necesita tu equipo y abre el estudio si ya está encendido en este ordenador.">
   <link rel="canonical" href="https://neuralsound.app/entrar/">
   <meta name="theme-color" content="#05060b">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -31,7 +31,7 @@
         <a href="/#como">Cómo funciona</a>
         <a href="/#precios">Precios</a>
         <a href="/#preguntas">Preguntas</a>
-        <a href="/docs/">Docs</a>
+        <a href="/docs/">Ayuda</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn-small btn-primary" href="/entrar/" aria-current="page">Iniciar sesión</a>
@@ -43,29 +43,46 @@
     <div class="wrap signin-wrap">
       <section class="signin-card" aria-labelledby="signin-title">
         <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Tu cuenta de NeuralSound</p>
-        <h1 id="signin-title">Iniciar sesión</h1>
-        <p class="lede">La web se puede ver sin cuenta. Para usar el estudio y crear canciones con IA, entra con tu cuenta.</p>
+        <h1 id="signin-title">Entrar al estudio</h1>
+        <p class="lede">NeuralSound es un estudio local para Windows: las canciones se generan en tu ordenador, no en Internet. Esta web muestra el producto, las demos y abre el estudio cuando ya está encendido en este equipo.</p>
+
+        <p class="studio-check" id="studio-check" role="status" aria-live="polite">
+          <span class="studio-spinner" aria-hidden="true"></span>
+          <span id="studio-check-text">Comprobando si el estudio está abierto en este equipo…</span>
+        </p>
+
         <div class="signin-actions" id="studio-actions" hidden>
           <a class="btn btn-primary" id="signin-studio" href="http://127.0.0.1:23765/?signin=1" rel="noopener">Iniciar sesión en el estudio</a>
           <a class="btn btn-ghost" id="signin-guest" href="http://127.0.0.1:23765/" rel="noopener">Entrar sin iniciar sesión</a>
         </div>
-        <p class="studio-check" id="studio-check" role="status" aria-live="polite">
-          <span class="studio-spinner" aria-hidden="true"></span>
-          <span id="studio-check-text">Comprobando si el estudio está disponible…</span>
-        </p>
+        <p class="signin-note" id="signin-note" hidden>Con <strong>Entrar sin iniciar sesión</strong> puedes mirar la interfaz, la biblioteca y el DAW. Para generar canciones con IA, usar créditos o tus planes, el estudio te pedirá iniciar sesión o crear una cuenta.</p>
+
         <section class="studio-notice" id="studio-notice" aria-labelledby="studio-notice-title" hidden>
-          <p class="studio-kicker">Estudio en tu equipo</p>
-          <h2 id="studio-notice-title">Abre el estudio en tu equipo</h2>
+          <p class="studio-kicker" id="studio-notice-kicker">Estudio local para Windows</p>
+          <h2 id="studio-notice-title">Qué necesita tu equipo</h2>
           <p id="studio-notice-text"></p>
-          <ol class="studio-steps" id="studio-steps"></ol>
-          <div class="studio-notice-actions">
-            <button class="btn btn-primary" id="studio-retry" type="button">Comprobar de nuevo</button>
+          <ul class="studio-needs" id="studio-needs">
+            <li><strong>Windows 10 u 11 de 64 bits.</strong> La versión del estudio es para Windows x64.</li>
+            <li><strong>Tarjeta gráfica NVIDIA</strong> con al menos 3 GiB de VRAM libre. Probado con una GeForce RTX 3050 de 6 GB.</li>
+            <li><strong>Unos 13 GB de disco libre</strong> para los modelos de IA, más espacio para el entorno, tus canciones y las pistas separadas.</li>
+            <li><strong>Internet en la primera instalación</strong> para descargar el entorno y los modelos.</li>
+          </ul>
+          <p class="studio-download" id="studio-download">Todavía no hay descarga pública para Windows. Mientras tanto puedes escuchar canciones reales, ver el tráiler y probar la demo de Ritmos.</p>
+          <div class="studio-notice-actions" id="studio-alt-actions">
+            <a class="btn btn-primary" href="/#inicio">Escuchar canciones</a>
+            <a class="btn btn-ghost" href="/#playground">Probar Ritmos</a>
+            <a class="btn btn-ghost" href="/#video">Ver el tráiler</a>
           </div>
           <p class="studio-hint" id="studio-hint"></p>
+          <details class="studio-have" id="studio-have">
+            <summary id="studio-have-label">Ya tengo el estudio instalado en este equipo</summary>
+            <p id="studio-have-text">Abre el estudio en este PC y pulsa «Comprobar de nuevo». En Chrome, acepta el permiso de red local si aparece.</p>
+            <button class="btn btn-ghost btn-small" id="studio-retry" type="button">Comprobar de nuevo</button>
+          </details>
         </section>
-        <p class="signin-note" id="signin-note" hidden>Con <strong>Entrar sin iniciar sesión</strong> puedes mirar la interfaz, la biblioteca y el DAW. Para generar canciones con IA, usar créditos o tus planes, el estudio te pedirá iniciar sesión o crear una cuenta.</p>
+
         <ul class="signin-facts">
-          <li>Entra con Google, Discord o Telegram, o crea una cuenta local en tu equipo.</li>
+          <li>La cuenta se crea dentro del estudio: con Google, Discord o Telegram, o con una cuenta local.</li>
           <li>Cada cuenta empieza con 100 créditos gratis cada 24 horas: 10 canciones V1 Flash al día.</li>
           <li>Los planes Premium añaden licencia comercial, modelos superiores y más créditos.</li>
           <li>Invita a amigos: tu amigo recibe 50 créditos extra y tú ganas 100 cuando hace su primera compra.</li>
@@ -73,14 +90,22 @@
         <p class="signin-back"><a href="/">← Volver a la web</a></p>
       </section>
       <noscript>
-        <p class="studio-noscript">Sin JavaScript esta página no puede comprobar si el estudio está abierto. Ejecuta <code>start-elite-sound.cmd</code> en tu equipo y abre <a href="http://127.0.0.1:23765/?signin=1">el estudio</a>, o activa JavaScript y vuelve a cargar.</p>
+        <p class="studio-noscript">NeuralSound es un estudio local para Windows: se instala y se abre en tu ordenador en <code>http://127.0.0.1:23765</code>. Sin JavaScript esta página no puede comprobar si el estudio está encendido en este equipo. <a href="/#inicio">Vuelve a la web</a> para ver el vídeo y las demos.</p>
       </noscript>
     </div>
   </main>
 
   <footer class="site-foot">
     <div class="wrap foot-in">
-      <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+      <div class="foot-bottom">
+        <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+        <nav class="foot-legal" aria-label="Información legal">
+          <a href="/legal/aviso-legal/">Aviso legal</a>
+          <a href="/legal/privacidad/">Privacidad</a>
+          <a href="/legal/terminos/">Términos</a>
+          <a href="/legal/licencia-comercial/">Licencia comercial</a>
+        </nav>
+      </div>
     </div>
   </footer>
 
@@ -89,9 +114,9 @@
     (() => {
       "use strict";
       // La dirección del estudio viene de /config.js (window.NEURSLSOUND_STUDIO).
-      // Antes de mostrar los botones se comprueba si el estudio responde ahí.
-      // Si no responde, se explica cómo abrirlo en el equipo en vez de dejar
-      // botones que llevan a una página caída.
+      // El estudio es una aplicación local: esta página comprueba si responde en
+      // este ordenador. Si no responde, explica qué necesita el equipo y qué
+      // puede hacer un visitante que todavía no lo tiene instalado.
       const FALLBACK = "http://127.0.0.1:23765/";
       const $ = (id) => document.getElementById(id);
       const actions = $("studio-actions");
@@ -99,10 +124,16 @@
       const check = $("studio-check");
       const checkText = $("studio-check-text");
       const notice = $("studio-notice");
+      const noticeKicker = $("studio-notice-kicker");
       const noticeTitle = $("studio-notice-title");
       const noticeText = $("studio-notice-text");
-      const steps = $("studio-steps");
+      const needs = $("studio-needs");
+      const download = $("studio-download");
+      const altActions = $("studio-alt-actions");
       const hint = $("studio-hint");
+      const have = $("studio-have");
+      const haveLabel = $("studio-have-label");
+      const haveText = $("studio-have-text");
       const retry = $("studio-retry");
       const studioLink = $("signin-studio");
       const guestLink = $("signin-guest");
@@ -144,14 +175,6 @@
         el.textContent = text;
         return el;
       }
-      function fillSteps(items) {
-        steps.textContent = "";
-        items.forEach((parts) => {
-          const li = document.createElement("li");
-          parts.forEach((p) => li.append(typeof p === "string" ? document.createTextNode(p) : p));
-          steps.append(li);
-        });
-      }
 
       function show(view) {
         if (check) check.hidden = view !== "checking";
@@ -162,29 +185,35 @@
 
       // reason: "refused" (se pulsó y no respondió) o "initial" (aún sin permiso del navegador).
       function showDown(reason) {
-        if (isLoopbackHost(studio ? studio.hostname : "")) {
-          noticeTitle.textContent = "Abre el estudio en tu equipo";
+        if (studioLoopback) {
+          noticeKicker.textContent = "Estudio local para Windows";
+          noticeTitle.textContent = "Qué necesita tu equipo";
           noticeText.textContent = "";
-          noticeText.append(reason === "refused" ? "La web ha buscado el estudio en " : "El estudio se ejecuta en tu ordenador, no en Internet. Esta página lo abre en ", code(studioHref || base));
-          if (reason === "refused") noticeText.append(" y no ha recibido respuesta. El estudio se ejecuta en tu ordenador, no en Internet.");
-          else noticeText.append(".");
-          fillSteps([
-            ["Abre la carpeta de NeuralSound en tu equipo."],
-            ["Haz doble clic en ", code("start-elite-sound.cmd"), " (o en ", code("Abrir-Estudio-Comercial.cmd"), "). Se abrirá una ventana y el estudio arrancará; la primera vez puede tardar unos minutos."],
-            ["Cuando el estudio esté listo, pulsa «Comprobar de nuevo» y acepta el permiso del navegador si lo pide."]
-          ]);
+          if (reason === "initial") {
+            noticeText.append("El estudio se ejecuta en tu ordenador, no en Internet. Para comprobar si ya está abierto en este equipo, pulsa «Comprobar de nuevo» y acepta el permiso de red local si el navegador lo pide.");
+          } else {
+            noticeText.append("NeuralSound funciona en tu PC con Windows: las canciones se generan en tu equipo. Todavía no hay versión en Internet ni descarga pública del instalador.");
+          }
+          needs.hidden = false;
+          download.hidden = false;
+          altActions.hidden = false;
           hint.textContent = "";
-          hint.append("Si ya estaba abierto y sigue sin responder, revisa que la dirección de ", code("config.js"), " coincide con la que muestra la ventana del estudio.");
+          hint.append("El estudio atiende en ", code(studioHref || base), " en tu propio ordenador; esta web solo enlaza a esa dirección local.");
+          haveLabel.textContent = "Ya tengo el estudio instalado en este equipo";
+          haveText.textContent = "Abre el estudio en este PC y pulsa «Comprobar de nuevo». En Chrome, acepta el permiso de red local si aparece.";
+          have.open = reason === "initial";
         } else {
+          noticeKicker.textContent = "Estudio";
           noticeTitle.textContent = "El estudio no responde";
           noticeText.textContent = "";
           noticeText.append("La web ha buscado el estudio en ", code(studioHref || base), " y no ha recibido respuesta. Puede que esté apagado o que falle la conexión.");
-          fillSteps([
-            ["Comprueba tu conexión a Internet."],
-            ["Pulsa «Comprobar de nuevo» dentro de unos segundos."]
-          ]);
+          needs.hidden = true;
+          download.hidden = true;
+          altActions.hidden = false;
           hint.textContent = "";
-          hint.append("Si el estudio está en tu equipo, ábrelo con ", code("start-elite-sound.cmd"), " y vuelve a intentarlo.");
+          haveLabel.textContent = "Comprobar de nuevo";
+          haveText.textContent = "Pulsa «Comprobar de nuevo» dentro de unos segundos.";
+          have.open = true;
         }
         show("down");
       }
@@ -215,7 +244,7 @@
       function probe() {
         const id = ++probeId;
         show("checking");
-        if (checkText) checkText.textContent = "Comprobando si el estudio está disponible…";
+        if (checkText) checkText.textContent = "Comprobando si el estudio está abierto en este equipo…";
         if (!studio) { showDown("refused"); return; }
         const ctrl = typeof AbortController === "function" ? new AbortController() : null;
         const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 2800);
