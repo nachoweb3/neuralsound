@@ -7,12 +7,16 @@
   <title>NeuralSound — Estudio musical con IA</title>
   <meta name="description" content="De una idea a una canción terminada. NeuralSound compone con IA, abre la canción en un DAW completo y exporta en WAV, FLAC o MP3.">
   <link rel="canonical" href="https://neuralsound.app/">
+  <link rel="alternate" hreflang="es" href="https://neuralsound.app/">
+  <link rel="alternate" hreflang="en" href="https://neuralsound.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://neuralsound.app/">
   <meta property="og:title" content="NeuralSound — Estudio musical con IA">
   <meta property="og:description" content="Canciones completas con IA, un DAW multipista y una caja de ritmos con ojos que parpadean al sonar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://neuralsound.app/">
   <meta property="og:site_name" content="NeuralSound">
   <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://neuralsound.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -39,34 +43,36 @@
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",
+    "@id": "https://neuralsound.app/#video",
     "name": "Así suena NeuralSound (tráiler de 60 segundos)",
-    "description": "Tráiler de 60 segundos de NeuralSound: del primer prompt al máster con el compositor con IA, la biblioteca, el DAW, el mezclador, los 128 cristales de Ritmos, 808, portadas y tu cuenta. Voz en inglés con subtítulos en español.",
+    "description": "Tráiler de 60 segundos de NeuralSound: del primer prompt al máster con el compositor con IA, la biblioteca, el DAW, el mezclador, los 128 cristales de Ritmos, 808, portadas y tu cuenta. Voz en inglés con subtítulos en español e inglés.",
     "thumbnailUrl": ["https://neuralsound.app/video/neuralsound-film-poster.jpg"],
     "uploadDate": "2026-12-23T03:08:22+01:00",
     "duration": "PT1M",
+    "inLanguage": "en",
     "contentUrl": "https://neuralsound.app/video/neuralsound-film.mp4",
     "embedUrl": "https://neuralsound.app/#video",
-    "publisher": {
-      "@type": "Organization",
-      "name": "NeuralSound",
-      "url": "https://neuralsound.app/",
-      "logo": { "@type": "ImageObject", "url": "https://neuralsound.app/icon-512.png" }
-    },
+    "publisher": { "@id": "https://neuralsound.app/#organization" },
+    "caption": [
+      { "@type": "MediaObject", "contentUrl": "https://neuralsound.app/video/neuralsound-film.es.vtt", "encodingFormat": "text/vtt", "inLanguage": "es" },
+      { "@type": "MediaObject", "contentUrl": "https://neuralsound.app/video/neuralsound-film.en.vtt", "encodingFormat": "text/vtt", "inLanguage": "en" }
+    ],
+    "transcript": "Esto no es solo una caja de ritmos. Es NeuralSound: un estudio completo para cualquier estilo. Componer: describe tu canción, elige un estilo y añade letra o una referencia. Biblioteca: guarda canciones, crea listas y separa pistas. Canción actual: tempo, tonalidad, partitura y nuevas versiones. Portadas: arte para cada canción. DAW: graba, corta, edita MIDI y abre el piano roll o FX Master. Mezclador: volumen, paneo, efectos y máster. Ritmos: 128 cristales que parpadean y crecen con cada golpe. Prueba estilos, swing, variación y secuencia. 808, pads y sampler: toca todos los instrumentos. El piano roll escribe melodías. Comunidad: comparte tu perfil y tus canciones. Créditos y Mi cuenta: recarga diaria y acceso seguro. Ajustes y Efectos: idioma, tema y rendimiento. NeuralSound: tu próxima canción empieza con una línea.",
     "hasPart": [
-      { "@type": "Clip", "name": "Gancho", "startOffset": 0, "endOffset": 2, "url": "https://neuralsound.app/?t=0" },
-      { "@type": "Clip", "name": "NeuralSound", "startOffset": 2, "endOffset": 5, "url": "https://neuralsound.app/?t=2" },
-      { "@type": "Clip", "name": "Componer", "startOffset": 5, "endOffset": 11, "url": "https://neuralsound.app/?t=5" },
-      { "@type": "Clip", "name": "Biblioteca", "startOffset": 11, "endOffset": 15, "url": "https://neuralsound.app/?t=11" },
-      { "@type": "Clip", "name": "Canción actual", "startOffset": 15, "endOffset": 19, "url": "https://neuralsound.app/?t=15" },
-      { "@type": "Clip", "name": "Portadas", "startOffset": 19, "endOffset": 22, "url": "https://neuralsound.app/?t=19" },
-      { "@type": "Clip", "name": "DAW", "startOffset": 22, "endOffset": 27, "url": "https://neuralsound.app/?t=22" },
-      { "@type": "Clip", "name": "Mezclador", "startOffset": 27, "endOffset": 31, "url": "https://neuralsound.app/?t=27" },
-      { "@type": "Clip", "name": "Ritmos", "startOffset": 31, "endOffset": 39, "url": "https://neuralsound.app/?t=31" },
-      { "@type": "Clip", "name": "808, pads y sampler", "startOffset": 39, "endOffset": 45, "url": "https://neuralsound.app/?t=39" },
-      { "@type": "Clip", "name": "Comunidad", "startOffset": 45, "endOffset": 48, "url": "https://neuralsound.app/?t=45" },
-      { "@type": "Clip", "name": "Créditos y cuenta", "startOffset": 48, "endOffset": 52, "url": "https://neuralsound.app/?t=48" },
-      { "@type": "Clip", "name": "Ajustes y efectos", "startOffset": 52, "endOffset": 56, "url": "https://neuralsound.app/?t=52" },
-      { "@type": "Clip", "name": "Cierre", "startOffset": 56, "endOffset": 60, "url": "https://neuralsound.app/?t=56" }
+      { "@type": "Clip", "name": "Gancho", "startOffset": 0, "endOffset": 1.765, "url": "https://neuralsound.app/?t=0" },
+      { "@type": "Clip", "name": "NeuralSound", "startOffset": 1.765, "endOffset": 5.294, "url": "https://neuralsound.app/?t=2" },
+      { "@type": "Clip", "name": "Componer", "startOffset": 5.294, "endOffset": 10.588, "url": "https://neuralsound.app/?t=5" },
+      { "@type": "Clip", "name": "Biblioteca", "startOffset": 10.588, "endOffset": 15, "url": "https://neuralsound.app/?t=11" },
+      { "@type": "Clip", "name": "Canción actual", "startOffset": 15, "endOffset": 19.412, "url": "https://neuralsound.app/?t=15" },
+      { "@type": "Clip", "name": "Portadas", "startOffset": 19.412, "endOffset": 22.059, "url": "https://neuralsound.app/?t=19" },
+      { "@type": "Clip", "name": "DAW", "startOffset": 22.059, "endOffset": 27.353, "url": "https://neuralsound.app/?t=22" },
+      { "@type": "Clip", "name": "Mezclador", "startOffset": 27.353, "endOffset": 30.882, "url": "https://neuralsound.app/?t=27" },
+      { "@type": "Clip", "name": "Ritmos", "startOffset": 30.882, "endOffset": 38.824, "url": "https://neuralsound.app/?t=31" },
+      { "@type": "Clip", "name": "808, pads y sampler", "startOffset": 38.824, "endOffset": 45, "url": "https://neuralsound.app/?t=39" },
+      { "@type": "Clip", "name": "Comunidad", "startOffset": 45, "endOffset": 47.647, "url": "https://neuralsound.app/?t=45" },
+      { "@type": "Clip", "name": "Créditos y cuenta", "startOffset": 47.647, "endOffset": 52.059, "url": "https://neuralsound.app/?t=48" },
+      { "@type": "Clip", "name": "Ajustes y efectos", "startOffset": 52.059, "endOffset": 56.471, "url": "https://neuralsound.app/?t=52" },
+      { "@type": "Clip", "name": "Cierre", "startOffset": 56.471, "endOffset": 60, "url": "https://neuralsound.app/?t=56" }
     ]
   }
   </script>
@@ -198,7 +204,7 @@
             "name": "¿Qué necesita mi equipo para usar NeuralSound?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "NeuralSound es un estudio local para Windows, no una web. Necesitas Windows 10 u 11 de 64 bits, una tarjeta gráfica NVIDIA con al menos 3 GiB de VRAM libre (probado con una GeForce RTX 3050 de 6 GB), unos 13 GB de disco libre para los modelos de IA y conexión a Internet en la primera instalación. No hace falta instalar Rust ni Python. Todavía no hay versión en Internet ni descarga pública del instalador; si ya tienes el estudio instalado en tu PC, ábrelo desde la página de entrada."
+              "text": "NeuralSound es un estudio local para Windows, no una web. Necesitas Windows 10 u 11 de 64 bits, una tarjeta gráfica NVIDIA con al menos 3 GiB de VRAM libre (probado con una GeForce RTX 3050 de 6 GB), unos 13 GB de disco libre para los modelos de IA y conexión a Internet en la primera instalación. No hace falta instalar Rust ni Python. Puedes descargar el estudio para Windows en la página de descarga: incluye la versión, el SHA-256 y la guía de instalación. Si ya lo tienes instalado en tu PC, ábrelo y entra desde la página de entrada."
             }
           },
           {
@@ -309,6 +315,7 @@
         </label>
       </div>
       <div class="head-actions">
+        <a class="lang-link" href="/en/" hreflang="en" lang="en" title="English" aria-label="Switch to English">EN</a>
         <a class="btn btn-small btn-ghost" href="/entrar/">Iniciar sesión</a>
         <a class="btn btn-small btn-primary" href="/entrar/">Crear cuenta</a>
       </div>
@@ -405,14 +412,15 @@
     <section class="section section-alt" id="video">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">Vídeo · 60 segundos · Voz en inglés, subtítulos en español</p>
+          <p class="kicker">Vídeo · 60 segundos · Voz en inglés, subtítulos en español e inglés</p>
           <h2>Así suena NeuralSound.</h2>
           <p class="section-lede">Del primer prompt al máster: compositor, biblioteca, DAW, mezclador, los 128 cristales de Ritmos, 808, portadas y tu cuenta, en un minuto.</p>
         </div>
         <figure class="film">
-          <video class="film-player" controls playsinline preload="metadata" poster="/video/neuralsound-film-poster.jpg" width="1280" height="720" aria-label="Vídeo de presentación de NeuralSound, 60 segundos, con subtítulos en español">
+          <video class="film-player" controls playsinline preload="metadata" poster="/video/neuralsound-film-poster.jpg" width="1280" height="720" aria-label="Vídeo de presentación de NeuralSound, 60 segundos, con subtítulos en español e inglés">
             <source src="/video/neuralsound-film.mp4" type="video/mp4">
             <track kind="subtitles" src="/video/neuralsound-film.es.vtt" srclang="es" label="Español" default>
+            <track kind="subtitles" src="/video/neuralsound-film.en.vtt" srclang="en" label="English">
             Tu navegador no puede reproducir el vídeo. <a href="/video/neuralsound-film.mp4">Descarga el vídeo</a>.
           </video>
           <nav class="film-chapters" aria-label="Capítulos del tráiler">
@@ -436,10 +444,10 @@
           <div class="film-actions">
             <a class="btn btn-ghost film-download" href="/video/neuralsound-film-1080p60.mp4" download="neuralsound-film-1080p60.mp4">Descargar el tráiler en 1080p60 (39,3 MB)</a>
           </div>
-          <figcaption>60 segundos · Música orquestal ritual a 68 BPM · Voz en inglés con subtítulos en español · Interfaz real de NeuralSound.</figcaption>
-          <details class="film-transcript">
+          <figcaption>60 segundos · Música orquestal ritual a 68 BPM · Voz en inglés con subtítulos en español e inglés · Interfaz real de NeuralSound.</figcaption>
+          <details class="film-transcript" id="transcripcion">
             <summary>Transcripción en español</summary>
-            <p class="film-transcript-note">Traducción de la locución en inglés, con el minuto en que empieza cada frase.</p>
+            <p class="film-transcript-note">Traducción de la locución en inglés, con el segundo en que empieza cada frase.</p>
             <ol>
               <li><time datetime="00:00:00">0:00</time><span>Esto no es solo una caja de ritmos.</span></li>
               <li><time datetime="00:00:02">0:02</time><span>Es NeuralSound: un estudio completo para cualquier estilo.</span></li>
@@ -678,7 +686,8 @@
             <p>La primera instalación descarga el entorno y los modelos. No hace falta instalar Rust ni Python.</p>
           </article>
         </div>
-        <p class="needs-note">Todavía no hay descarga pública del estudio para Windows. Mientras tanto puedes <a href="#inicio">escuchar canciones reales</a>, <a href="#video">ver el tráiler</a> y <a href="#playground">probar la demo de Ritmos</a>. Si ya lo tienes instalado, <a href="/entrar/">entra al estudio</a>.</p>
+        <p class="needs-cta"><a class="btn btn-primary" href="/descargar/">Descargar para Windows</a> <a class="btn btn-ghost" href="/descargar/#instalacion">Guía de instalación</a></p>
+        <p class="needs-note">Versión 0.2.2, SHA-256 y requisitos en la <a href="/descargar/">página de descarga</a>. También puedes <a href="#inicio">escuchar canciones reales</a>, <a href="#video">ver el tráiler</a> y <a href="#playground">probar la demo de Ritmos</a>. Si ya lo tienes instalado, <a href="/entrar/">entra al estudio</a>.</p>
       </div>
     </section>
 
@@ -804,7 +813,7 @@
           </details>
           <details>
             <summary>¿Qué necesita mi equipo para usar NeuralSound?</summary>
-            <p>NeuralSound es un estudio local para Windows, no una web. Necesitas Windows 10 u 11 de 64 bits, una tarjeta gráfica NVIDIA con al menos 3 GiB de VRAM libre (probado con una GeForce RTX 3050 de 6 GB), unos 13 GB de disco libre para los modelos de IA y conexión a Internet en la primera instalación. No hace falta instalar Rust ni Python. Todavía no hay versión en Internet ni descarga pública del instalador; si ya tienes el estudio instalado en tu PC, ábrelo desde la página de entrada.</p>
+            <p>NeuralSound es un estudio local para Windows, no una web. Necesitas Windows 10 u 11 de 64 bits, una tarjeta gráfica NVIDIA con al menos 3 GiB de VRAM libre (probado con una GeForce RTX 3050 de 6 GB), unos 13 GB de disco libre para los modelos de IA y conexión a Internet en la primera instalación. No hace falta instalar Rust ni Python. Puedes descargar el estudio para Windows en la página de descarga: incluye la versión, el SHA-256 y la guía de instalación. Si ya lo tienes instalado en tu PC, ábrelo y entra desde la página de entrada.</p>
           </details>
           <details>
             <summary>¿Qué incluye la cuenta gratuita?</summary>
@@ -864,6 +873,7 @@
         <a href="#precios">Precios</a>
         <a href="#preguntas">Preguntas</a>
         <a href="/docs/">Ayuda</a>
+        <a href="/descargar/">Descargar</a>
         <a href="/entrar/">Iniciar sesión</a>
       </nav>
       <div class="foot-bottom">
@@ -914,6 +924,13 @@
         if (player.readyState >= 1) go(); else player.addEventListener("loadedmetadata", go, { once: true });
         document.querySelector(".film")?.scrollIntoView({ block: "center" });
       }
+      // Abre la transcripción si el enlace apunta a ella (#transcripcion).
+      const transcript = document.querySelector(".film-transcript");
+      const openTranscript = () => {
+        if (transcript && location.hash === "#" + transcript.id) transcript.open = true;
+      };
+      openTranscript();
+      window.addEventListener("hashchange", openTranscript);
     })();
   </script>
 </body>

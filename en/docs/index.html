@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help · NeuralSound</title>
+  <meta name="description" content="NeuralSound help: how to get started, credits and plans, payment, commercial licence and common problems.">
+  <link rel="canonical" href="https://neuralsound.app/en/docs/">
+  <link rel="alternate" hreflang="es" href="https://neuralsound.app/docs/">
+  <link rel="alternate" hreflang="en" href="https://neuralsound.app/en/docs/">
+  <link rel="alternate" hreflang="x-default" href="https://neuralsound.app/docs/">
+  <meta name="theme-color" content="#06060b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Skip to content</a>
+
+  <header class="site-head" id="top">
+    <div class="wrap head-in">
+      <a class="brand" href="/en/" aria-label="NeuralSound, home">
+        <img class="brand-mark brand-eye" src="/logo.svg" alt="" width="32" height="32">
+        <span>NeuralSound</span>
+      </a>
+      <nav class="head-nav" aria-label="Main">
+        <a href="/en/#video">Video</a>
+        <a href="/en/#estudio">The studio</a>
+        <a href="/en/#playground">Playground</a>
+        <a href="/en/#precios">Pricing</a>
+        <a href="/en/#preguntas">Questions</a>
+        <a href="/en/docs/" aria-current="page">Help</a>
+      </nav>
+      <div class="head-actions">
+        <a class="lang-link" href="/docs/" hreflang="es" lang="es" title="Español" aria-label="Cambiar a español">ES</a>
+        <a class="btn btn-small btn-ghost" href="/entrar/">Sign in</a>
+        <a class="btn btn-small btn-primary" href="/entrar/">Create account</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="docs-page">
+    <div class="wrap">
+      <header class="docs-head">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Help · NeuralSound</p>
+        <h1>Help</h1>
+        <p class="lede">How to get started with NeuralSound, how credits and plans work, how payment works, what the commercial licence covers and what to do if something does not work.</p>
+        <nav class="docs-jump" aria-label="Help sections">
+          <a href="#empezar">Start</a>
+          <a href="#creditos">Credits</a>
+          <a href="#planes">Plans and top-ups</a>
+          <a href="#pagos">Payment</a>
+          <a href="#licencia">Licence</a>
+          <a href="#ayuda">Common problems</a>
+        </nav>
+      </header>
+
+      <div class="docs-layout">
+        <aside class="docs-toc" aria-label="Page index">
+          <p class="docs-toc-title">On this page</p>
+          <nav>
+            <a href="#empezar">Getting started</a>
+            <a href="#creditos">Credits</a>
+            <a href="#planes">Plans and top-ups</a>
+            <a href="#pagos">Payment</a>
+            <a href="#licencia">Commercial licence</a>
+            <a href="#ayuda">Common problems</a>
+          </nav>
+        </aside>
+
+        <article class="docs-body">
+          <section class="docs-sec" id="empezar" aria-labelledby="h-empezar">
+            <p class="docs-kicker">01 · Start</p>
+            <h2 id="h-empezar">Getting started, from idea to song.</h2>
+            <p>NeuralSound turns an idea into a complete song: write a description — and the lyrics, if you already have them — and the composer creates vocals, instruments, arrangements and mix. Then open the song in a multitrack DAW, change anything you want and export it as WAV, FLAC or MP3.</p>
+            <p>The public website (neuralsound.app) presents the product, the trailer and the demos. The <strong>studio</strong> — composer, library, DAW, Ritmos, mixer… — is a local app for Windows that runs on your computer and opens in your browser at <code>http://127.0.0.1:23765/</code>. There is no online version: the website only opens the studio when it is already running on your PC.</p>
+            <dl class="docs-cards">
+              <div><dt>Public website</dt><dd>neuralsound.app · home, trailer, demo and Help</dd></div>
+              <div><dt>Studio</dt><dd>Windows app · opens on your PC</dd></div>
+              <div><dt>Free trial</dt><dd>100 credits every 24 h = 10 V1 Flash songs a day</dd></div>
+            </dl>
+
+            <h3>What your PC needs</h3>
+            <ul class="docs-list">
+              <li><strong>Windows 10 or 11, 64-bit (x64).</strong></li>
+              <li><strong>NVIDIA graphics card</strong> with at least 3 GiB of free VRAM. Tested with a 6 GB GeForce RTX 3050.</li>
+              <li><strong>About 13 GB of free disk space</strong> for the AI models, plus space for the environment, your songs and the separated tracks.</li>
+              <li><strong>Internet on the first installation</strong> to download the environment and the models. You do not need to install Rust or Python.</li>
+            </ul>
+            <p class="docs-note">Download the studio for Windows from the <a href="/en/download/">download page</a>: it includes the version, the SHA-256, the requirements and the installation guide. If you already have the studio installed on your PC, open it and sign in from the <a href="/entrar/">entry page</a>.</p>
+
+            <h3>In six steps</h3>
+            <ol class="docs-steps">
+              <li>
+                <h3>Open the studio on your PC</h3>
+                <p>If you already have it installed, open it on your computer and sign in from <a href="/entrar/">/entrar/</a>: the page checks whether it responds and takes you to it. Chrome may ask for local network access permission; accept it.</p>
+              </li>
+              <li>
+                <h3>Sign in or create your account</h3>
+                <p>Inside the studio you can create a local account in the “Account” tab or sign in with Google, Discord or Telegram. With “Enter without signing in” you can look around the interface, the library and the DAW; to generate songs with AI, use credits or buy a plan, the studio asks you to sign in.</p>
+              </li>
+              <li>
+                <h3>Compose your song</h3>
+                <p>In “Compose”, write the description (style, mood, story) and add lyrics if you have them, or let the composer write them. Choose genre, voice, BPM and model, and press “Generate”. With “Choose file” you can add a reference song.</p>
+              </li>
+              <li>
+                <h3>Listen and choose the version</h3>
+                <p>You can hear the song while it is being written. Each generation creates a new version saved in the library: listen to several and keep one.</p>
+              </li>
+              <li>
+                <h3>Finish it your way</h3>
+                <p>Open the song in the studio tools: tempo, key, score and new versions; covers; the multitrack DAW to record, cut, edit MIDI and open the piano roll or FX Master; the mixer; Ritmos; 808, pads and sampler; your profile and tracks in Community; and Settings.</p>
+              </li>
+              <li>
+                <h3>Export and share</h3>
+                <p>Download the song or your mix as WAV, FLAC or MP3. Playback, export, the manual DAW and MIDI patterns do not spend credits.</p>
+              </li>
+            </ol>
+
+            <h3>What each studio section does</h3>
+            <div class="model-table-wrap">
+              <table class="model-table">
+                <thead><tr><th scope="col">Section</th><th scope="col">What it is for</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Compose</th><td>Describe the song and choose style, voice, BPM and model. Supports your own lyrics, an audio reference and regenerating from a point.</td></tr>
+                  <tr><th scope="row">Library</th><td>Saves songs and versions, creates playlists, searches by title, lyrics or style and separates stems.</td></tr>
+                  <tr><th scope="row">Current song</th><td>Tempo, key, score, new versions and JSON export.</td></tr>
+                  <tr><th scope="row">Covers</th><td>Artwork for each song: create or change the cover.</td></tr>
+                  <tr><th scope="row">Multitrack DAW</th><td>Record, cut and edit tracks and MIDI; piano roll, plugins, automation and master.</td></tr>
+                  <tr><th scope="row">Mixer</th><td>Volume, panning, effects and master.</td></tr>
+                  <tr><th scope="row">Ritmos</th><td>Drum machine with 128 crystals: styles, swing, variation, sequence and WAV export.</td></tr>
+                  <tr><th scope="row">Instruments</th><td>808, pads and sampler: play each instrument and write melodies in the piano roll.</td></tr>
+                  <tr><th scope="row">Community</th><td>Publish your profile and finished tracks on the local board.</td></tr>
+                  <tr><th scope="row">Credits and Account</th><td>Edit your profile, claim the daily refill, check your balance and history, buy plans and top-ups and redeem or share friend codes.</td></tr>
+                  <tr><th scope="row">Settings and Effects</th><td>Language, theme, performance and studio effects.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="docs-sec" id="creditos" aria-labelledby="h-creditos">
+            <p class="docs-kicker">02 · Credits</p>
+            <h2 id="h-creditos">Free every day. You decide when to spend.</h2>
+            <p>All plans include the full studio and <strong>100 free credits every 24 hours</strong>. That allowance equals 10 V1 Flash songs a day, is claimed once a day and does not accumulate. The Free plan is for personal use only: it does not include a commercial licence, better models or LoRA.</p>
+
+            <h3>Cost per song</h3>
+            <div class="model-table-wrap">
+              <table class="model-table docs-stack">
+                <thead><tr><th scope="col">Model</th><th scope="col">Credits</th><th scope="col">Available in</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">V1 Flash</th><td data-label="Credits">10</td><td data-label="Available in">Free and Premium plans</td></tr>
+                  <tr><th scope="row">ACE-Step 1.0</th><td data-label="Credits">20</td><td data-label="Available in">Premium plans only</td></tr>
+                  <tr><th scope="row">ACE-Step 1.5</th><td data-label="Credits">25</td><td data-label="Available in">Premium plans only</td></tr>
+                  <tr><th scope="row">YuE2</th><td data-label="Credits">30</td><td data-label="Available in">Premium plans only</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul class="docs-list">
+              <li>The credit hold is returned if generation fails or if you cancel before there is any audio.</li>
+              <li>Regenerating from a point creates another version and costs the same as the song.</li>
+              <li>Playback, export, the manual DAW and MIDI patterns do not spend credits.</li>
+              <li>LoRA adapters do not spend extra credits.</li>
+            </ul>
+          </section>
+
+          <section class="docs-sec" id="planes" aria-labelledby="h-planes">
+            <p class="docs-kicker">03 · Plans and top-ups</p>
+            <h2 id="h-planes">Free to start. More when you need it.</h2>
+            <p>All plans include the full DAW and 100 free credits every 24 hours. The Creator, Pro and Studio plans add the commercial licence, better AI models and LoRA. Credit top-ups do not include a commercial licence or better models: they only add credits.</p>
+
+            <h3>Plans</h3>
+            <div class="model-table-wrap">
+              <table class="model-table docs-stack">
+                <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Extra credits per month</th><th scope="col">Includes</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Free</th><td data-label="Price">€0</td><td data-label="Credits/month">—</td><td data-label="Includes">Personal use; 100 credits a day</td></tr>
+                  <tr><th scope="row">Creator</th><td data-label="Price">€4.99/month</td><td data-label="Credits/month">500</td><td data-label="Includes">Commercial licence, better models and LoRA</td></tr>
+                  <tr><th scope="row">Pro</th><td data-label="Price">€9.99/month</td><td data-label="Credits/month">1,500</td><td data-label="Includes">Commercial licence, better models and LoRA</td></tr>
+                  <tr><th scope="row">Studio</th><td data-label="Price">€19.99/month</td><td data-label="Credits/month">4,000</td><td data-label="Includes">Commercial licence, better models and LoRA</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Paid credits are not removed if you cancel the subscription, and the 100 free credits every 24 hours remain available on all plans. Equivalencies: 500 Creator credits are 50 V1 Flash songs, 25 with ACE-Step 1.0, 20 with ACE-Step 1.5 or 16 with YuE2; 1,500 Pro credits are 150, 75, 60 or 50 songs; 4,000 Studio credits are 400, 200, 160 or 133 songs.</p>
+
+            <h3>Top-ups without a subscription</h3>
+            <div class="model-table-wrap">
+              <table class="model-table docs-stack">
+                <thead><tr><th scope="col">Top-up</th><th scope="col">Price</th><th scope="col">Equivalent to</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">100 credits</th><td data-label="Price">€1.99</td><td data-label="Equivalent to">10 V1 Flash songs</td></tr>
+                  <tr><th scope="row">500 credits</th><td data-label="Price">€5.99</td><td data-label="Equivalent to">50 V1 Flash songs</td></tr>
+                  <tr><th scope="row">1,500 credits</th><td data-label="Price">€12.99</td><td data-label="Equivalent to">150 V1 Flash songs</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="docs-list">
+              <li>One-time payment. Purchased credits are added when Stripe confirms payment or, for USDC or EURC top-ups, when the payment is verified on Solana.</li>
+              <li>They are not removed when you cancel a subscription.</li>
+              <li>Top-ups do not include a commercial licence or better models: they only add credits.</li>
+            </ul>
+
+            <h3>Invite a friend</h3>
+            <p>Each account has a code and an invite link (<code>neuralsound.app/entrar/?ref=CODE</code>). Your friend gets <strong>50 extra credits</strong> when they redeem it and you get <strong>100 extra credits</strong> when your friend makes their first purchase.</p>
+            <ul class="docs-list">
+              <li>The code can be redeemed once per account and only before the first purchase. You cannot use your own code or the code of a friend you already invited.</li>
+              <li>Referral credits are extra credits: they do not expire with the daily refill and are not removed when you cancel a plan.</li>
+              <li>The limit is 20 rewarded friends per account. Your friend keeps their 50 credits even if the limit is reached.</li>
+            </ul>
+          </section>
+
+          <section class="docs-sec" id="pagos" aria-labelledby="h-pagos">
+            <p class="docs-kicker">04 · Payment</p>
+            <h2 id="h-pagos">You pay by card, through Stripe.</h2>
+            <ul class="docs-list">
+              <li>Card payments are made through Stripe, in euros. VAT is calculated at checkout and prices are launch prices.</li>
+              <li>Subscriptions are monthly: they renew every month and can be cancelled from the billing portal. Cancellation takes effect at the end of the period you already paid for: you keep the plan until that date.</li>
+              <li>Top-ups are one-time payments: credits are added when Stripe confirms payment.</li>
+              <li>If the studio has cryptocurrency top-ups enabled, you can also buy top-ups (not plans) with USDC or EURC on the Solana network, for the same nominal amount: 1.99, 5.99 or 12.99 in the chosen currency. Credits are added when the server verifies the payment on the network.</li>
+              <li>Credits and the plan are activated automatically when Stripe confirms payment.</li>
+              <li>Paid credits are not removed when you cancel a subscription.</li>
+            </ul>
+            <p class="docs-note">Subscriptions and top-ups are bought inside the studio, in the “Credits” tab, after signing in. The website only shows prices and takes you to the <a href="/entrar/">entry page</a>.</p>
+          </section>
+
+          <section class="docs-sec" id="licencia" aria-labelledby="h-licencia">
+            <p class="docs-kicker">05 · Commercial licence</p>
+            <h2 id="h-licencia">What you can publish with each plan.</h2>
+            <p>Only the Creator, Pro and Studio plans include the commercial licence, while the plan is active. It lets you use the songs you create with NeuralSound for commercial purposes during that time.</p>
+            <ul class="docs-list">
+              <li>The Free plan is for personal use only and does not include a commercial licence.</li>
+              <li>Credit top-ups do not include a commercial licence or better models.</li>
+              <li>Songs created while the plan was active remain covered after you cancel.</li>
+              <li>New songs for commercial use need an active plan.</li>
+              <li>The automatic score (SheetSage2) uses a model with a non-commercial licence and is outside the commercial licence.</li>
+            </ul>
+            <p>You can read the <a href="/en/legal/commercial-license/">full commercial licence</a> and the <a href="/en/legal/terms/">terms and conditions</a>.</p>
+          </section>
+
+          <section class="docs-sec" id="ayuda" aria-labelledby="h-ayuda">
+            <p class="docs-kicker">06 · Common problems</p>
+            <h2 id="h-ayuda">Common problems.</h2>
+            <div class="faq docs-faq">
+              <details open>
+                <summary>“Sign in” does not open the studio</summary>
+                <p>The studio runs on your computer, not on the Internet. If you already have it installed, open it on your PC and press “Check again” on <a href="/entrar/">/entrar/</a>. In Chrome, accept the local network permission if it appears. If you do not have it installed, download it from the <a href="/en/download/">download page</a>.</p>
+              </details>
+              <details>
+                <summary>What does my computer need to use NeuralSound?</summary>
+                <p>Windows 10 or 11, 64-bit, an NVIDIA graphics card with at least 3 GiB of free VRAM (tested with a 6 GB GeForce RTX 3050), about 13 GB of free disk space for the AI models and an Internet connection for the first installation. You do not need to install Rust or Python.</p>
+              </details>
+              <details>
+                <summary>Do I need an account to view the website?</summary>
+                <p>No. The whole website, the video and the demos can be viewed without an account. To generate songs with AI, use credits or buy a plan, yes: you can enter as a guest to look around the interface and the DAW, and the studio asks you to sign in when you generate.</p>
+              </details>
+              <details>
+                <summary>The model is slow or does not load</summary>
+                <p>The model needs about 3 GiB of free graphics card memory (VRAM). Close apps that use the GPU (games, OBS, browsers with many tabs…), close the studio and open it again. If it still fails, restart your PC and try again.</p>
+              </details>
+              <details>
+                <summary>Can I download my songs?</summary>
+                <p>Yes. You can export tracks and projects as WAV, FLAC or MP3. Once downloaded to your computer, they are yours.</p>
+              </details>
+              <details>
+                <summary>Can I cancel my subscription?</summary>
+                <p>Yes, from the billing portal. Cancellation takes effect at the end of the period you already paid for: you keep the plan until that date. After that, better models and LoRA are locked, but you keep your paid credits. Songs created while the plan was active remain covered by the commercial licence.</p>
+              </details>
+            </div>
+            <p class="docs-cta">
+              <a class="btn btn-primary" href="/entrar/">Enter the studio</a>
+              <a class="btn btn-ghost" href="/en/">← Back to the website</a>
+            </p>
+            <p class="docs-note">Can't find what you are looking for? Write to <a href="mailto:money4youbabe@gmail.com">money4youbabe@gmail.com</a>.</p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div class="foot-bottom">
+        <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+        <nav class="foot-legal" aria-label="Legal information">
+          <a href="/en/legal/legal-notice/">Legal notice</a>
+          <a href="/en/legal/privacy/">Privacy</a>
+          <a href="/en/legal/terms/">Terms</a>
+          <a href="/en/legal/commercial-license/">Commercial licence</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight the current section in the page index.
+    (() => {
+      const links = Array.from(document.querySelectorAll(".docs-toc a"));
+      const secs = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      if (!("IntersectionObserver" in window) || !secs.length) return;
+      const set = (id) => links.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + id));
+      const io = new IntersectionObserver((entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (vis.length) set(vis[0].target.id);
+      }, { rootMargin: "-80px 0px -70% 0px", threshold: 0 });
+      secs.forEach((s) => io.observe(s));
+    })();
+  </script>
+</body>
+</html>

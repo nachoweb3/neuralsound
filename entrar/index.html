@@ -11,9 +11,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -44,7 +42,7 @@
       <section class="signin-card" aria-labelledby="signin-title">
         <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Tu cuenta de NeuralSound</p>
         <h1 id="signin-title">Entrar al estudio</h1>
-        <p class="lede">NeuralSound es un estudio local para Windows: las canciones se generan en tu ordenador, no en Internet. Esta web muestra el producto, las demos y abre el estudio cuando ya está encendido en este equipo.</p>
+        <p class="lede">NeuralSound es un estudio local para Windows: las canciones se generan en tu ordenador, no en Internet. Esta web muestra el producto, las demos, ofrece la descarga para Windows y abre el estudio cuando ya está encendido en este equipo.</p>
 
         <p class="studio-check" id="studio-check" role="status" aria-live="polite">
           <span class="studio-spinner" aria-hidden="true"></span>
@@ -67,9 +65,12 @@
             <li><strong>Unos 13 GB de disco libre</strong> para los modelos de IA, más espacio para el entorno, tus canciones y las pistas separadas.</li>
             <li><strong>Internet en la primera instalación</strong> para descargar el entorno y los modelos.</li>
           </ul>
-          <p class="studio-download" id="studio-download">Todavía no hay descarga pública para Windows. Mientras tanto puedes escuchar canciones reales, ver el tráiler y probar la demo de Ritmos.</p>
+          <p class="studio-download" id="studio-download">NeuralSound se descarga para Windows. Consulta la versión, el SHA-256, los requisitos y la guía de instalación en la página de descarga.</p>
+          <div class="studio-download-actions" id="studio-download-actions">
+            <a class="btn btn-primary" href="/descargar/">Descargar para Windows</a>
+          </div>
           <div class="studio-notice-actions" id="studio-alt-actions">
-            <a class="btn btn-primary" href="/#inicio">Escuchar canciones</a>
+            <a class="btn btn-ghost" href="/#inicio">Escuchar canciones</a>
             <a class="btn btn-ghost" href="/#playground">Probar Ritmos</a>
             <a class="btn btn-ghost" href="/#video">Ver el tráiler</a>
           </div>
@@ -129,6 +130,7 @@
       const noticeText = $("studio-notice-text");
       const needs = $("studio-needs");
       const download = $("studio-download");
+      const downloadActions = $("studio-download-actions");
       const altActions = $("studio-alt-actions");
       const hint = $("studio-hint");
       const have = $("studio-have");
@@ -192,10 +194,11 @@
           if (reason === "initial") {
             noticeText.append("El estudio se ejecuta en tu ordenador, no en Internet. Para comprobar si ya está abierto en este equipo, pulsa «Comprobar de nuevo» y acepta el permiso de red local si el navegador lo pide.");
           } else {
-            noticeText.append("NeuralSound funciona en tu PC con Windows: las canciones se generan en tu equipo. Todavía no hay versión en Internet ni descarga pública del instalador.");
+            noticeText.append("NeuralSound funciona en tu PC con Windows: las canciones se generan en tu equipo. Todavía no hay versión en Internet, pero puedes descargar el estudio para Windows.");
           }
           needs.hidden = false;
           download.hidden = false;
+          if (downloadActions) downloadActions.hidden = false;
           altActions.hidden = false;
           hint.textContent = "";
           hint.append("El estudio atiende en ", code(studioHref || base), " en tu propio ordenador; esta web solo enlaza a esa dirección local.");
@@ -209,6 +212,7 @@
           noticeText.append("La web ha buscado el estudio en ", code(studioHref || base), " y no ha recibido respuesta. Puede que esté apagado o que falle la conexión.");
           needs.hidden = true;
           download.hidden = true;
+          if (downloadActions) downloadActions.hidden = true;
           altActions.hidden = false;
           hint.textContent = "";
           haveLabel.textContent = "Comprobar de nuevo";

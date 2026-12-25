@@ -1,31 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://neuralsound.app/</loc>
     <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/"/>
   </url>
   <url>
     <loc>https://neuralsound.app/docs/</loc>
     <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/docs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/docs/"/>
   </url>
   <url>
-    <loc>https://neuralsound.app/entrar/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://neuralsound.app/en/docs/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/docs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/docs/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/descargar/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/descargar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/descargar/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/en/download/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/descargar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/descargar/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/descargar/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/descargar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/descargar/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/en/download/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/descargar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/descargar/"/>
   </url>
   <url>
     <loc>https://neuralsound.app/legal/aviso-legal/</loc>
     <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/legal/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/legal/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/legal/aviso-legal/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/en/legal/legal-notice/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/legal/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/legal/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/legal/aviso-legal/"/>
   </url>
   <url>
     <loc>https://neuralsound.app/legal/privacidad/</loc>
     <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/legal/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/legal/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/legal/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/en/legal/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/legal/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/legal/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/legal/privacidad/"/>
   </url>
   <url>
     <loc>https://neuralsound.app/legal/terminos/</loc>
     <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/legal/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/legal/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/legal/terminos/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/en/legal/terms/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/legal/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/legal/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/legal/terminos/"/>
   </url>
   <url>
     <loc>https://neuralsound.app/legal/licencia-comercial/</loc>
     <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/legal/licencia-comercial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/legal/commercial-license/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/legal/licencia-comercial/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/en/legal/commercial-license/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://neuralsound.app/legal/licencia-comercial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neuralsound.app/en/legal/commercial-license/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neuralsound.app/legal/licencia-comercial/"/>
+  </url>
+  <url>
+    <loc>https://neuralsound.app/entrar/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>

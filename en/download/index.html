@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download NeuralSound for Windows · NeuralSound</title>
+  <meta name="description" content="Download NeuralSound for Windows: version 0.2.2, SHA-256, requirements, step-by-step installation and first start.">
+  <link rel="canonical" href="https://neuralsound.app/en/download/">
+  <link rel="alternate" hreflang="es" href="https://neuralsound.app/descargar/">
+  <link rel="alternate" hreflang="en" href="https://neuralsound.app/en/download/">
+  <link rel="alternate" hreflang="x-default" href="https://neuralsound.app/descargar/">
+  <meta name="theme-color" content="#06060b">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Skip to content</a>
+
+  <header class="site-head" id="top">
+    <div class="wrap head-in">
+      <a class="brand" href="/en/" aria-label="NeuralSound, home">
+        <img class="brand-mark brand-eye" src="/logo.svg" alt="" width="32" height="32">
+        <span>NeuralSound</span>
+      </a>
+      <nav class="head-nav" aria-label="Main">
+        <a href="/en/#video">Video</a>
+        <a href="/en/#estudio">The studio</a>
+        <a href="/en/#playground">Playground</a>
+        <a href="/en/#precios">Pricing</a>
+        <a href="/en/#preguntas">Questions</a>
+        <a href="/en/docs/">Help</a>
+      </nav>
+      <div class="head-actions">
+        <a class="lang-link" href="/descargar/" hreflang="es" lang="es" title="Español" aria-label="Cambiar a español">ES</a>
+        <a class="btn btn-small btn-primary" href="/entrar/">Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="docs-page">
+    <div class="wrap">
+      <header class="docs-head">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Download · NeuralSound</p>
+        <h1>Download NeuralSound for Windows.</h1>
+        <p class="lede">The full studio for your PC: AI composer, library, multitrack DAW, Ritmos drum machine and export to WAV, FLAC or MP3. Here you have the version, the SHA-256, the requirements and the installation guide.</p>
+        <nav class="docs-jump" aria-label="Download sections">
+          <a href="#download">Download</a>
+          <a href="#requirements">Requirements</a>
+          <a href="#install">Installation</a>
+          <a href="#first-steps">First start</a>
+          <a href="#verify">Verification</a>
+        </nav>
+      </header>
+
+      <article class="docs-body">
+        <section class="docs-sec" id="download" aria-labelledby="h-download">
+          <p class="docs-kicker">01 · Download</p>
+          <h2 id="h-download">NeuralSound Studio for Windows x64.</h2>
+          <p>NeuralSound installs and runs on your computer: songs are generated on your PC, not on our servers. This page offers the program for 64-bit Windows (x64), with your account, credits and plans inside the studio.</p>
+          <div class="dl-card">
+            <div class="dl-top">
+              <div class="dl-version"><strong>Version 0.2.2</strong><span class="dl-badge">Windows x64</span></div>
+              <span class="dl-date">Released on 25 December 2026</span>
+            </div>
+            <div class="dl-actions">
+              <a class="btn btn-primary" href="/download/neuralsound-windows-x64.zip" download="neuralsound-windows-x64.zip">Download for Windows · 36.3 MB</a>
+              <a class="btn btn-ghost" href="/download/neuralsound-windows-x64.zip.sha256">SHA-256 file</a>
+            </div>
+            <dl class="dl-meta">
+              <div><dt>File</dt><dd><code>neuralsound-windows-x64.zip</code> · 36.3 MB (36,338,618 bytes)</dd></div>
+              <div><dt>Version</dt><dd>0.2.2 · 25 December 2026</dd></div>
+              <div><dt>SHA-256</dt><dd><code class="sha-box">7aac38961e1307e2c5d0414c65c1662d859a6bc250e0d0387d1df935b77d8946</code></dd></div>
+              <div><dt>Requirements</dt><dd>Windows 10 or 11, 64-bit (x64), and an NVIDIA GPU with 3 GiB of free VRAM. <a href="#requirements">See all requirements</a>.</dd></div>
+              <div><dt>Installation</dt><dd><a href="#install">Step-by-step guide</a> or <a href="/download/install.ps1">PowerShell installer</a>.</dd></div>
+            </dl>
+          </div>
+          <p class="docs-note">The first installation downloads several GB: the Python environment and about 13 GB of AI models. You do not need to install Rust or Python separately.</p>
+        </section>
+
+        <section class="docs-sec" id="requirements" aria-labelledby="h-requirements">
+          <p class="docs-kicker">02 · Requirements</p>
+          <h2 id="h-requirements">What your PC needs.</h2>
+          <ul class="docs-list">
+            <li><strong>System:</strong> Windows 10 or 11, 64-bit (x64).</li>
+            <li><strong>Graphics card:</strong> NVIDIA with at least 3 GiB of free VRAM. Tested with a 6 GB GeForce RTX 3050.</li>
+            <li><strong>Disk:</strong> about 13 GB free for the AI models, plus space for the environment, your songs and the separated tracks.</li>
+            <li><strong>Connection:</strong> Internet on the first installation to download the environment and the models.</li>
+            <li><strong>Nothing to build:</strong> you do not need to install Rust or Python; the installer downloads <code>uv</code> and prepares the managed environment.</li>
+          </ul>
+          <p class="docs-note">The automatic installation needs an NVIDIA GPU. The stem separator can run on CPU with a manually prepared environment. NeuralSound is a local app: there is no online version.</p>
+        </section>
+
+        <section class="docs-sec" id="install" aria-labelledby="h-install">
+          <p class="docs-kicker">03 · Installation</p>
+          <h2 id="h-install">Install on Windows step by step.</h2>
+
+          <h3>Option A · one-line installer (recommended)</h3>
+          <p>Open PowerShell and run:</p>
+          <pre><code>irm https://neuralsound.app/download/install.ps1 | iex</code></pre>
+          <p>The installer:</p>
+          <ul class="docs-list">
+            <li>Downloads <code>neuralsound-windows-x64.zip</code> and its <code>.sha256</code> file from <code>/download/</code>.</li>
+            <li>Checks the SHA-256 of the ZIP and compares it with the published value.</li>
+            <li>Installs <code>acemusic.exe</code> in <code>%USERPROFILE%\.local\bin</code>.</li>
+            <li>Prepares the Python environment with <code>acemusic setup</code> and downloads the models for your GPU with <code>acemusic download</code>.</li>
+          </ul>
+          <p class="docs-note">The first time it downloads several GB and can take a while. If it stops, run <code>acemusic download</code> again to continue. The installer does not change PATH or PowerShell startup files.</p>
+
+          <h3>Option B · manual download</h3>
+          <ol class="docs-steps">
+            <li>
+              <h3>Download the ZIP and its SHA-256</h3>
+              <p>Put <code>neuralsound-windows-x64.zip</code> and <code>neuralsound-windows-x64.zip.sha256</code> in the same folder (for example, <code>Downloads</code>).</p>
+            </li>
+            <li>
+              <h3>Check the SHA-256</h3>
+              <p>Open PowerShell in that folder and run:</p>
+              <pre><code>(Get-FileHash .\neuralsound-windows-x64.zip -Algorithm SHA256).Hash
+Get-Content .\neuralsound-windows-x64.zip.sha256</code></pre>
+              <p>Both values must match the SHA-256 published above.</p>
+            </li>
+            <li>
+              <h3>Extract and install the program</h3>
+              <pre><code>New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.local\bin" | Out-Null
+Expand-Archive .\neuralsound-windows-x64.zip -DestinationPath "$env:USERPROFILE\.local\bin" -Force</code></pre>
+              <p>The ZIP contains <code>acemusic.exe</code>.</p>
+            </li>
+            <li>
+              <h3>Prepare the environment and download the models</h3>
+              <pre><code>&amp; "$env:USERPROFILE\.local\bin\acemusic.exe" setup
+&amp; "$env:USERPROFILE\.local\bin\acemusic.exe" download</code></pre>
+              <p>If the download stops, run <code>acemusic download</code> again.</p>
+            </li>
+            <li>
+              <h3>Start the studio</h3>
+              <pre><code>&amp; "$env:USERPROFILE\.local\bin\acemusic.exe" service start</code></pre>
+              <p>When the service is ready, open <code>http://127.0.0.1:23765/</code> in your browser.</p>
+            </li>
+          </ol>
+          <p class="docs-note">If PowerShell does not recognize <code>acemusic</code>, use the full path as in Option B or add <code>%USERPROFILE%\.local\bin</code> to PATH.</p>
+        </section>
+
+        <section class="docs-sec" id="first-steps" aria-labelledby="h-first-steps">
+          <p class="docs-kicker">04 · First start</p>
+          <h2 id="h-first-steps">Open the studio and create your account.</h2>
+          <p>With the service running, open <a href="http://127.0.0.1:23765/" rel="noopener">http://127.0.0.1:23765/</a>. You can also sign in from the <a href="/entrar/">entry page</a>: it checks whether the studio responds on your PC and takes you to it.</p>
+          <ul class="docs-list">
+            <li>Inside the studio you can create a local account or sign in with Google, Discord or Telegram.</li>
+            <li>Every account starts with <strong>100 free credits every 24 hours</strong>: 10 V1 Flash songs a day.</li>
+            <li>The Creator, Pro and Studio plans add a commercial licence, better models and more credits.</li>
+            <li>The DAW, playback and exports do not use credits.</li>
+          </ul>
+          <p>If the model does not load because of low VRAM, close apps that use the GPU until you have about 3 GiB free and restart the service:</p>
+          <pre><code>&amp; "$env:USERPROFILE\.local\bin\acemusic.exe" service stop
+&amp; "$env:USERPROFILE\.local\bin\acemusic.exe" service start
+&amp; "$env:USERPROFILE\.local\bin\acemusic.exe" ps --json</code></pre>
+          <p>The status must show <code>"readiness": "ready"</code>.</p>
+        </section>
+
+        <section class="docs-sec" id="verify" aria-labelledby="h-verify">
+          <p class="docs-kicker">05 · Verification</p>
+          <h2 id="h-verify">Check the download.</h2>
+          <p>The SHA-256 on this page is the one for the file <code>neuralsound-windows-x64.zip</code>. Compare it with the result of:</p>
+          <pre><code>Get-FileHash .\neuralsound-windows-x64.zip -Algorithm SHA256</code></pre>
+          <p>The <code>.sha256</code> file published next to the ZIP contains the same value. The download is not signed with a Windows code-signing certificate; the SHA-256 is how you verify that the file is the published one.</p>
+          <p>To check the installed version:</p>
+          <pre><code>&amp; "$env:USERPROFILE\.local\bin\acemusic.exe" --version</code></pre>
+          <p>It must show <code>0.2.2</code>.</p>
+          <p class="docs-cta">
+            <a class="btn btn-primary" href="/download/neuralsound-windows-x64.zip" download="neuralsound-windows-x64.zip">Download for Windows</a>
+            <a class="btn btn-ghost" href="/en/docs/">View Help</a>
+          </p>
+          <p class="docs-note">Any questions? Read <a href="/en/docs/">Help</a> or write to <a href="mailto:money4youbabe@gmail.com">money4youbabe@gmail.com</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div class="foot-bottom">
+        <p class="foot-copy">© 2026 NeuralSound · neuralsound.app</p>
+        <nav class="foot-legal" aria-label="Legal information">
+          <a href="/en/legal/legal-notice/">Legal notice</a>
+          <a href="/en/legal/privacy/">Privacy</a>
+          <a href="/en/legal/terms/">Terms</a>
+          <a href="/en/legal/commercial-license/">Commercial licence</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
