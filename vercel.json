@@ -1,14 +1,14 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
-          "value": "www.neuralsound.app"
+          "value": "www\\.neuralsound\\.app"
         }
       ],
-      "destination": "https://neuralsound.app/:path*",
+      "destination": "https://neuralsound.app/$1",
       "permanent": true
     }
   ],
