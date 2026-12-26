@@ -568,18 +568,65 @@ img, svg { display: block; }
 }
 .film-transcript li {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 60px minmax(0, 1fr);
   gap: 12px;
-  align-items: baseline;
+  align-items: start;
   color: var(--muted);
   font-size: .95rem;
   line-height: 1.5;
 }
-.film-transcript time {
+.film-transcript li:has(.film-transcript-time[aria-current="true"]) > span { color: #fff; }
+.film-transcript-time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 58px;
+  min-height: 28px;
+  margin-top: -2px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .03);
   color: var(--dim);
-  font-size: .8rem;
+  font: 600 .78rem/1 var(--body);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s, transform .12s;
 }
+.film-transcript-time::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent currentColor;
+  opacity: .6;
+  transition: opacity .18s;
+}
+.film-transcript-time:hover {
+  color: #fff;
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, .06);
+}
+.film-transcript-time:hover::before { opacity: 1; }
+.film-transcript-time:focus-visible {
+  outline: 2px solid var(--neural-hi);
+  outline-offset: 2px;
+  border-radius: 9px;
+  color: #fff;
+  border-color: rgba(167, 139, 255, .6);
+  background: rgba(122, 63, 255, .14);
+}
+.film-transcript-time[aria-current="true"] {
+  color: var(--jade);
+  border-color: rgba(90, 234, 211, .5);
+  background: rgba(90, 234, 211, .09);
+}
+.film-transcript-time:active { transform: translateY(1px); }
+.film-transcript-time time { color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
 /* En pantallas pequeñas el subtítulo nativo queda diminuto: se agranda un poco. */
 @media (max-width: 520px) {
   .film-player::cue {
